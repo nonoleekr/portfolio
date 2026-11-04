@@ -13,6 +13,8 @@ import type { ExperienceItem } from "@/types";
 
 const typeMeta: Record<ExperienceItem["type"], { label: string; icon: LucideIcon }> = {
   internship: { label: "Internship", icon: Briefcase },
+  employment: { label: "Employment", icon: Briefcase },
+  volunteer: { label: "Volunteer", icon: Briefcase },
   project: { label: "University Project", icon: Code },
   hackathon: { label: "Hackathon", icon: Trophy },
   opensource: { label: "Open Source", icon: GitBranch },
@@ -36,7 +38,8 @@ export function TimelineItem({ item, index }: { item: ExperienceItem; index: num
             {meta.label}
           </Badge>
           <span className="text-xs text-muted-foreground">
-            {item.startDate} — {item.endDate}
+            {item.startDate && `${item.startDate} — `}
+            {item.endDate}
           </span>
         </div>
         <h3 className="mt-2 font-semibold">{item.title}</h3>

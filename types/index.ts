@@ -50,11 +50,11 @@ export interface Project {
 
 export interface ExperienceItem {
   id: string;
-  type: "internship" | "project" | "hackathon" | "opensource" | "freelance" | "education";
+  type: "internship" | "employment" | "volunteer" | "project" | "hackathon" | "opensource" | "freelance" | "education";
   title: string;
   organization: string;
   location?: string;
-  startDate: string;
+  startDate?: string;
   endDate: string | "Present";
   description: string;
   highlights: string[];
@@ -66,7 +66,7 @@ export interface EducationItem {
   id: string;
   institution: string;
   degree: string;
-  field: string;
+  field?: string;
   startDate: string;
   endDate: string | "Present";
   description?: string;

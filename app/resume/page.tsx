@@ -72,7 +72,11 @@ export default function ResumePage() {
                         <div className="flex flex-1 flex-col items-start text-left">
                           <span className="font-medium">{item.title}</span>
                           <span className="text-xs text-muted-foreground">
-                            {item.organization} · {item.startDate} — {item.endDate}
+                            {item.organization}
+                            {item.location && ` · ${item.location}`}
+                            {" · "}
+                            {item.startDate && `${item.startDate} — `}
+                            {item.endDate}
                           </span>
                         </div>
                       </AccordionTrigger>
@@ -98,24 +102,27 @@ export default function ResumePage() {
             <Card>
               <CardContent className="p-6">
                 <h2 className="mb-4 text-lg font-semibold">Education</h2>
-                {education.map((item) => (
-                  <div key={item.id}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h3 className="text-sm font-semibold">{item.degree}</h3>
-                      <span className="text-xs text-muted-foreground">
-                        {item.startDate} — {item.endDate}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {item.institution} · {item.field}
-                    </p>
-                    {item.description && (
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {item.description}
+                <div className="space-y-4">
+                  {education.map((item) => (
+                    <div key={item.id}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 className="text-sm font-semibold">{item.degree}</h3>
+                        <span className="text-xs text-muted-foreground">
+                          {item.startDate} — {item.endDate}
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        {item.institution}
+                        {item.field && ` · ${item.field}`}
                       </p>
-                    )}
-                  </div>
-                ))}
+                      {item.description && (
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </Reveal>

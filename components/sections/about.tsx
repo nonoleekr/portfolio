@@ -58,7 +58,8 @@ export function About() {
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        {item.institution} · {item.field}
+                        {item.institution}
+                        {item.field && ` · ${item.field}`}
                       </p>
                       {item.description && (
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

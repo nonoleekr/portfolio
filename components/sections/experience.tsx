@@ -12,7 +12,7 @@ export function Experience() {
           </span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Where I&apos;ve been</h2>
           <p className="mt-4 text-muted-foreground">
-            Internships, hackathons, open source, and freelance work.
+            Internships, employment, and student volunteering.
           </p>
         </Reveal>
 
