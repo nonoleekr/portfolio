@@ -139,6 +139,11 @@ export default function ResumePage() {
                         <p className="text-xs text-muted-foreground">
                           {c.organization} · {c.date}
                         </p>
+                        {c.credentialUrl && (
+                          <a href={c.credentialUrl} target="_blank" rel="noreferrer" className="text-xs font-medium text-primary hover:underline">
+                            View credential
+                          </a>
+                        )}
                       </li>
                     ))}
                   </ul>

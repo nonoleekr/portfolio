@@ -32,6 +32,7 @@ export const certifications: Certification[] = [
     title: "Responsive Web Design",
     organization: "freeCodeCamp",
     date: "2024-06",
+    credentialUrl: "https://www.freecodecamp.org/certification/nonoleekr/responsive-web-design",
   },
 ];
 
