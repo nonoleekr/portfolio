@@ -11,9 +11,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Projects />
       <About />
       <Skills />
-      <Projects />
       <Experience />
       <Certifications />
       <GitHubStats />

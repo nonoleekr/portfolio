@@ -54,7 +54,7 @@ Everything content-related lives in `data/*.ts` and `content/blog/*.mdx` — no 
 - **Experience & education** — `data/experience.ts`
 - **Certifications & awards** — `data/certifications.ts`
 - **Blog posts** — add an `.mdx` file to `content/blog/` with frontmatter (`title`, `date`, `excerpt`, `category`, `tags`)
-- **Resume PDF** — replace `public/resume.pdf` with your real resume (the current one is a generated placeholder)
+- **Resume PDF** — update `public/resume.pdf` when the public CV changes
 
 The GitHub username used for the live GitHub stats section is read from `personal.social.github` in `data/personal.ts`.
 

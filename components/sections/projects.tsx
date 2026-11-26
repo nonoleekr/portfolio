@@ -14,14 +14,10 @@ export function Projects() {
   const featured = getFeaturedProjects();
 
   return (
-    <section id="projects" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="projects" className="scroll-mt-24 pb-20 pt-8 sm:pb-28 sm:pt-12">
       <div className="container">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">Projects</span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Featured work</h2>
-          <p className="mt-4 text-muted-foreground">
-            A selection of projects across AI, security, mobile, and the web.
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured work</h2>
         </Reveal>
 
         <motion.div
@@ -29,7 +25,7 @@ export function Projects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mx-auto mt-8 grid max-w-5xl gap-6 md:grid-cols-2"
         >
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />

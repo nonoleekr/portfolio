@@ -24,9 +24,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={withBasePath(project.image)}
-            alt={project.title}
+            alt={project.imageAlt ?? project.title}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
           <Badge className="absolute right-3 top-3" variant="accent">
             {statusLabel[project.status]}
@@ -41,6 +41,10 @@ export function ProjectCard({ project }: { project: Project }) {
             </div>
             <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{project.description}</p>
           </div>
+
+          {project.contribution && (
+            <p className="text-sm leading-relaxed text-muted-foreground">{project.contribution}</p>
+          )}
 
           <div className="flex flex-wrap gap-1.5">
             {project.tech.slice(0, 4).map((t) => (

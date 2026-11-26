@@ -12,7 +12,6 @@ export interface PersonalInfo {
   titles: string[];
   tagline: string;
   bio: string;
-  location: string;
   avatar: string;
   resumeUrl: string;
   social: SocialLinks;
@@ -37,6 +36,8 @@ export interface Project {
   title: string;
   description: string;
   longDescription?: string;
+  contribution?: string;
+  imageAlt?: string;
   image: string;
   tech: string[];
   features: string[];
@@ -78,7 +79,6 @@ export interface Certification {
   id: string;
   title: string;
   organization: string;
-  logo: string;
   date: string;
   credentialUrl?: string;
   skills?: string[];

@@ -7,7 +7,7 @@ export const siteConfig = {
   shortName: personal.name,
   url: "https://nonoleekr.github.io/portfolio",
   description:
-    "Portfolio of Ronald Lee, a Computer Science student specializing in AI, software engineering, mobile development, networking, and cybersecurity.",
+    "Portfolio of Ronald Lee, a Computer Science (Honours) student in Kuala Lumpur specializing in Mobile Computing & Networking and building full-stack web applications.",
   get ogImage() {
     return `${this.url}/images/og-image.svg`;
   },

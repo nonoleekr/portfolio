@@ -82,7 +82,7 @@ export const education: EducationItem[] = [
   {
     id: "edu-ucsi-bachelor",
     institution: "UCSI University",
-    degree: "Bachelor of Computer Science",
+    degree: "Bachelor of Computer Science (Honours)",
     field: "Mobile Computing & Networking",
     startDate: "September 2024",
     endDate: "May 2027",

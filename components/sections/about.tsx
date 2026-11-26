@@ -29,11 +29,8 @@ export function About() {
                   <h3 className="font-semibold">Career goals</h3>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  I want to work on systems where AI, security, and good engineering intersect —
-                  whether that&apos;s building safer LLM-powered products, hardening infrastructure,
-                  or shipping mobile experiences that people actually rely on. Long-term, I&apos;m aiming
-                  for a role that lets me go deep on applied ML while staying hands-on with full-stack
-                  and security work.
+                  I want to gain industry experience in software development, work remotely
+                  long term, and eventually build a business of my own.
                 </p>
               </CardContent>
             </Card>

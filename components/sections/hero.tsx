@@ -12,7 +12,7 @@ import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
+    <section id="top" className="relative overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-16">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]" />
       <div
         aria-hidden
@@ -23,7 +23,7 @@ export function Hero() {
         variants={staggerContainer(0.1)}
         initial="hidden"
         animate="show"
-        className="container flex flex-col items-center gap-10 text-center"
+        className="container flex flex-col items-center gap-7 text-center"
       >
         <motion.div variants={fadeInUp} className="relative">
           <div className="absolute inset-0 -z-10 rounded-full bg-primary/20 blur-2xl" />
@@ -41,29 +41,15 @@ export function Hero() {
 
         <motion.div variants={fadeInUp} className="flex flex-col items-center gap-4">
           <span className="rounded-full border border-border bg-secondary/60 px-3.5 py-1 text-xs font-medium text-muted-foreground">
-            {personal.location} · Open to internships & collaborations
+            Open to software engineering internships
           </span>
           <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
             Hi, I&apos;m <span className="gradient-text">{personal.name}</span>
           </h1>
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg font-medium text-muted-foreground sm:text-xl">
-            {personal.titles.map((title, i) => (
-              <span key={title} className="flex items-center gap-2">
-                {title}
-                {i < personal.titles.length - 1 && (
-                  <span className="text-border">·</span>
-                )}
-              </span>
-            ))}
-          </div>
+          <p className="max-w-xl text-balance text-lg text-muted-foreground sm:text-xl">
+            {personal.tagline}
+          </p>
         </motion.div>
-
-        <motion.p
-          variants={fadeInUp}
-          className="max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg"
-        >
-          {personal.bio}
-        </motion.p>
 
         <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-3">
           <Button size="lg" asChild>
@@ -81,20 +67,6 @@ export function Hero() {
               <Mail className="size-4" /> Contact Me
             </Link>
           </Button>
-        </motion.div>
-
-        <motion.div
-          variants={fadeInUp}
-          className="flex flex-wrap items-center justify-center gap-2 pt-2"
-        >
-          {personal.interests.map((interest) => (
-            <span
-              key={interest}
-              className="rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground"
-            >
-              {interest}
-            </span>
-          ))}
         </motion.div>
       </motion.div>
     </section>
