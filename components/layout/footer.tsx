@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="container flex flex-col gap-8 py-12">
+      <div className="container flex max-w-6xl flex-col gap-8 py-10">
         <div className="flex flex-col justify-between gap-8 sm:flex-row">
           <div className="max-w-sm">
             <Link href="/#top" className="text-sm font-semibold tracking-tight">

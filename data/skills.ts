@@ -4,7 +4,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "languages",
     title: "Languages",
-    description: "Core programming languages I write regularly.",
+    description: "Programming languages used in projects and coursework.",
     icon: "Code2",
     skills: [
       { name: "Python", level: "advanced" },
@@ -41,6 +41,9 @@ export const skillCategories: SkillCategory[] = [
       { name: "Node.js", level: "advanced" },
       { name: "Express", level: "proficient" },
       { name: "Firebase", level: "proficient" },
+      { name: "SQLite", level: "proficient" },
+      { name: "PostgreSQL", level: "proficient" },
+      { name: "Supabase", level: "proficient" },
       { name: "REST APIs", level: "advanced" },
     ],
   },

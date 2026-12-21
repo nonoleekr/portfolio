@@ -7,14 +7,13 @@ import { personal } from "@/data/personal";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-20 sm:py-28">
-      <div className="container">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">About</span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Who I am</h2>
+    <section id="about" className="scroll-mt-24 py-12 sm:py-16">
+      <div className="container max-w-6xl">
+        <Reveal className="max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">About me</h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-5">
+        <div className="mt-7 grid gap-5 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
             <Card className="h-full">
               <CardContent className="flex h-full flex-col gap-6 p-8">
@@ -29,8 +28,7 @@ export function About() {
                   <h3 className="font-semibold">Career goals</h3>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  I want to gain industry experience in software development, work remotely
-                  long term, and eventually build a business of my own.
+                  I want to deepen my engineering skills through hands-on development, code reviews, testing and collaboration with a product team.
                 </p>
               </CardContent>
             </Card>

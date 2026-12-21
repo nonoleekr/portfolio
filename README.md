@@ -10,13 +10,12 @@ Live: https://nonoleekr.github.io/portfolio/
 - **TypeScript**, **Tailwind CSS**, custom shadcn/ui-style primitives
 - **Framer Motion** for scroll reveals and micro-interactions
 - **MDX** blog (`next-mdx-remote`) with syntax highlighting, TOC, reading time, RSS
-- **GitHub REST API** (client-side) for live profile/repo stats
-- **Zod** for contact form validation
+- **GitHub Pages** for static hosting, with direct email and professional-profile links
 
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run dev       # http://localhost:3000
 ```
 
@@ -48,7 +47,7 @@ public/                Static assets (images, resume.pdf, manifest, favicon)
 
 Everything content-related lives in `data/*.ts` and `content/blog/*.mdx` — no component edits needed for routine updates:
 
-- **Personal info, social links, resume path** — `data/personal.ts`
+- **Personal info, internship availability, social links, resume path** — `data/personal.ts`
 - **Skills** — `data/skills.ts`
 - **Projects** — `data/projects.ts` (add an entry, drop a preview image in `public/images/projects/`)
 - **Experience & education** — `data/experience.ts`
@@ -56,7 +55,7 @@ Everything content-related lives in `data/*.ts` and `content/blog/*.mdx` — no 
 - **Blog posts** — add an `.mdx` file to `content/blog/` with frontmatter (`title`, `date`, `excerpt`, `category`, `tags`)
 - **Resume PDF** — update `public/resume.pdf` when the public CV changes
 
-The GitHub username used for the live GitHub stats section is read from `personal.social.github` in `data/personal.ts`.
+The homepage prioritizes selected projects, education, technical skills, relevant experience and direct contact. The full resume page retains employment history, certifications and awards.
 
 ## Deployment (GitHub Pages)
 
@@ -66,6 +65,8 @@ One-time setup in the GitHub repo:
 
 1. **Settings → Pages → Source → GitHub Actions.**
 2. Push to `main` — the workflow builds the static export and publishes it.
+
+The portfolio validation workflow checks pull requests (type-checking, linting and static build) without deploying them.
 
 The site is served at `https://<username>.github.io/portfolio/`, so `next.config.mjs` sets `basePath`/`assetPrefix` to `/portfolio` automatically whenever the build runs inside GitHub Actions (detected via the `GITHUB_ACTIONS` env var). Local `npm run dev`/`npm run build` runs at the root path, so nothing needs to change for local development.
 
@@ -83,8 +84,7 @@ GITHUB_ACTIONS=true npm run build   # produces ./out with the /portfolio basePat
 
 ## Notes & known trade-offs
 
-- **Contact form** has no backend (static export has none) — submitting opens a pre-filled `mailto:` link. Swap in a form service (Formspree, EmailJS) if you want in-page delivery.
-- **GitHub stats** are fetched client-side from the public GitHub REST API (unauthenticated, 60 req/hr per IP) — fine for personal-portfolio traffic levels.
+- **Contact** uses a direct email link rather than implying that a static form delivers messages. Recruiters can also copy the displayed address or use LinkedIn.
 - **OG/Twitter preview image and favicon are SVG placeholders** (`public/images/og-image.svg`, `app/icon.svg`). Twitter's card renderer doesn't reliably accept SVG — export a PNG version if you need guaranteed social-preview rendering there.
 - **PWA**: a web manifest is included (`public/manifest.webmanifest`) so the site is installable, but there's no service worker/offline caching.
 - `npm audit` flags 3 high-severity advisories in `postcss`/`sharp`, both bundled *inside* Next 15's own build tooling (not your app code) — they're only reachable via Next's image optimizer, which this project disables (`images.unoptimized: true` for static export). Fixing them requires Next 16, which is out of scope for a Next 15 build; revisit on your next major upgrade.

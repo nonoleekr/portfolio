@@ -127,3 +127,16 @@
 .prose :is(h2, h3, h4) {
   scroll-margin-top: 6rem;
 }
+
+/* Keep keyboard navigation and motion preferences consistent across pages. */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
