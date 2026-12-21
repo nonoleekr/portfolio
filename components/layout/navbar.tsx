@@ -33,7 +33,7 @@ export function Navbar() {
         scrolled ? "glass border-b border-border" : "border-b border-transparent",
       )}
     >
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-16 max-w-6xl items-center justify-between">
         <Link href="/#top" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
           <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
             {personal.initials}
@@ -41,7 +41,7 @@ export function Navbar() {
           <span className="hidden sm:inline">{personal.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.label}
@@ -63,7 +63,7 @@ export function Navbar() {
           >
             <Search className="size-[18px]" />
           </Button>
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             <Button variant="ghost" size="icon" asChild aria-label="GitHub">
               <a href={personal.social.github} target="_blank" rel="noreferrer">
                 <Github className="size-[18px]" />
@@ -90,7 +90,7 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right" className="flex flex-col gap-6">
               <SheetTitle>Menu</SheetTitle>
-              <nav className="flex flex-col gap-1">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}

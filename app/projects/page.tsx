@@ -10,10 +10,9 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ProjectsPage() {
   return (
-    <div className="container py-16 sm:py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="text-sm font-semibold uppercase tracking-wider text-primary">Projects</span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">All projects</h1>
+    <div className="container max-w-6xl py-12 sm:py-16">
+      <div className="max-w-2xl">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">All projects</h1>
         <p className="mt-4 text-muted-foreground">
           Search and filter by technology or category.
         </p>

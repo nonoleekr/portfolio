@@ -28,13 +28,12 @@ const icons: Record<string, LucideIcon> = {
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 bg-secondary/30 py-20 sm:py-28">
-      <div className="container">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">Skills</span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">What I work with</h2>
+    <section id="skills" className="scroll-mt-24 py-12 sm:py-16">
+      <div className="container max-w-6xl">
+        <Reveal className="max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Technical skills</h2>
           <p className="mt-4 text-muted-foreground">
-            A toolbox spanning application development, applied AI, and offensive security.
+            Tools I use across application development, networking, AI and security coursework.
           </p>
         </Reveal>
 
@@ -43,7 +42,7 @@ export function Skills() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {skillCategories.map((category) => {
             const Icon = icons[category.icon] ?? Code2;

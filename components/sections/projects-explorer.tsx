@@ -1,90 +1,46 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-
 import { ProjectCard } from "@/components/cards/project-card";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getAllTags, projects } from "@/data/projects";
-import { staggerContainer } from "@/lib/animations";
 
 export function ProjectsExplorer() {
   const [query, setQuery] = React.useState("");
   const [activeTag, setActiveTag] = React.useState<string | null>(null);
   const tags = getAllTags();
-
+  const search = query.trim().toLowerCase();
   const filtered = projects.filter((p) => {
-    const matchesQuery =
-      query.trim() === "" ||
-      p.title.toLowerCase().includes(query.toLowerCase()) ||
-      p.description.toLowerCase().includes(query.toLowerCase()) ||
-      p.tech.some((t) => t.toLowerCase().includes(query.toLowerCase()));
-    const matchesTag = !activeTag || p.tags.includes(activeTag);
-    return matchesQuery && matchesTag;
+    const matchesQuery = !search || [p.title, p.description, ...p.tech, ...p.tags].some((text) => text.toLowerCase().includes(search));
+    return matchesQuery && (!activeTag || p.tags.includes(activeTag));
   });
 
   return (
-    <div className="mt-12">
-      <div className="mx-auto flex max-w-2xl flex-col gap-4">
-        <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects by name, tech, or description…"
-            className="pl-10"
-          />
+    <div className="mt-8">
+      <div className="flex flex-col gap-4">
+        <div className="relative max-w-lg">
+          <Search aria-hidden className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search projects" placeholder="Search projects by name or technology" className="pl-10" />
         </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <Badge
-            onClick={() => setActiveTag(null)}
-            variant={activeTag === null ? "default" : "outline"}
-            className="cursor-pointer select-none"
-          >
-            All
-          </Badge>
+        <div className="flex flex-wrap items-center gap-2" aria-label="Filter projects">
+          <Button size="sm" variant={activeTag === null ? "default" : "outline"} aria-pressed={activeTag === null} onClick={() => setActiveTag(null)}>All</Button>
           {tags.map((tag) => (
-            <Badge
-              key={tag}
-              onClick={() => setActiveTag(tag === activeTag ? null : tag)}
-              variant={activeTag === tag ? "default" : "outline"}
-              className="cursor-pointer select-none"
-            >
-              {tag}
-            </Badge>
+            <Button key={tag} size="sm" variant={activeTag === tag ? "default" : "outline"} aria-pressed={activeTag === tag} onClick={() => setActiveTag(tag === activeTag ? null : tag)}>{tag}</Button>
           ))}
           {(activeTag || query) && (
-            <button
-              onClick={() => {
-                setActiveTag(null);
-                setQuery("");
-              }}
-              className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-            >
-              <X className="size-3" /> Clear
-            </button>
+            <Button variant="ghost" size="sm" onClick={() => { setActiveTag(null); setQuery(""); }}><X className="size-3.5" /> Clear</Button>
           )}
         </div>
       </div>
-
+      <p aria-live="polite" className="mb-4 mt-8 text-sm text-muted-foreground">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
       {filtered.length === 0 ? (
-        <p className="mt-16 text-center text-sm text-muted-foreground">
-          No projects match your filters.
-        </p>
+        <p className="rounded-lg border p-8 text-center text-muted-foreground">No projects match your filters.</p>
       ) : (
-        <motion.div
-          variants={staggerContainer(0.06)}
-          initial="hidden"
-          animate="show"
-          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </motion.div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => <ProjectCard key={project.slug} project={project} />)}
+        </div>
       )}
     </div>
   );
