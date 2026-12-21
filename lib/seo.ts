@@ -7,7 +7,7 @@ export const siteConfig = {
   shortName: personal.name,
   url: "https://nonoleekr.github.io/portfolio",
   description:
-    "Ronald Lee — software and mobile developer, final-year Computer Science student at UCSI University, and software engineering internship candidate in Kuala Lumpur, Malaysia.",
+    "Ronald Lee — software engineer, final-year Computer Science student at UCSI University, and software engineering internship candidate in Kuala Lumpur, Malaysia.",
   get ogImage() {
     return `${this.url}/images/og-image.svg`;
   },

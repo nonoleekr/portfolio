@@ -37,7 +37,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
         </div>
         {project.contribution && (
-          <div className="rounded-lg border-l-2 border-primary bg-secondary/60 p-3">
+          <div className="rounded-lg bg-secondary/60 p-3">
             <p className="text-xs font-semibold text-foreground">My contribution</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{project.contribution}</p>
           </div>

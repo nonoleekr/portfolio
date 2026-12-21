@@ -4,7 +4,7 @@ export const personal: PersonalInfo = {
   name: "Ronald Lee",
   initials: "RL",
   titles: ["Computer Science (Honours) Student", "Mobile Computing & Networking"],
-  tagline: "Software and mobile developer specializing in full-stack applications and networking.",
+  tagline: "Software engineer specializing in full-stack applications and networking.",
   bio: "I'm a final-year Computer Science student at UCSI University in Kuala Lumpur, specializing in Mobile Computing & Networking. My projects apply web and mobile development, networking fundamentals, and practical AI. I'm seeking a software engineering internship to learn from experienced engineers and contribute to real products.",
   avatar: "/images/profile.jpg",
   resumeUrl: "/resume.pdf",

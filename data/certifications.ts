@@ -38,6 +38,13 @@ export const certifications: Certification[] = [
 
 export const awards: Award[] = [
   {
+    id: "svp-treasury-2026",
+    title: "Certificate of Appreciation - Corporate Engagement & Treasury",
+    issuer: "UCSI Student Volunteerism Programme",
+    date: "2026-12",
+    description: "Recognized for service in Corporate Engagement & Treasury during 2026.",
+  },
+  {
     id: "ucsi-deans-list",
     title: "Dean's List",
     issuer: "UCSI University",
