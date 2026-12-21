@@ -50,20 +50,6 @@ export const experience: ExperienceItem[] = [
     tech: ["Customer service", "Communication", "Point-of-sale systems"],
   },
   {
-    id: "exp-youthstoday-2023",
-    type: "internship",
-    title: "Sales Intern",
-    organization: "YouthsToday.com",
-    location: "Selangor",
-    startDate: "September 2023",
-    endDate: "January 2024",
-    description: "Supported project workflows, coordination, and follow-ups for marketing initiatives.",
-    highlights: [
-      "Coordinated project updates and requirements with stakeholders.",
-    ],
-    tech: ["Sales", "Project coordination", "Stakeholder communication"],
-  },
-  {
     id: "exp-ninjaz",
     type: "employment",
     title: "Sales Assistant",
