@@ -35,6 +35,12 @@ export const experience: ExperienceItem[] = [
     endDate: "May 2026",
     description: "Collaborated with fellow interns to prototype advanced search filters addressing limitations in the existing search functionality.",
     summary: "Prototyped advanced search filters with JavaScript and sample SQL queries.",
+    previewVideo: {
+      src: "/videos/search-filters-demo.mp4",
+      poster: "/videos/search-filters-poster.png",
+      title: "Search filters sample prototype",
+      sampleUrl: "/demos/search-filters.html",
+    },
     highlights: [
       "Designed and prototyped enhanced search functionality using JavaScript and sample SQL queries.",
       "Supported project communication, scheduling, and operational requirements across digital initiatives.",

@@ -37,6 +37,11 @@ export const projects: Project[] = [
     title: "EduQuest",
     description: "Game-inspired learning platform with quizzes and offline practice.",
     image: "/images/projects/eduquest-dashboard.png",
+    previewVideo: {
+      src: "/videos/eduquest-demo.mp4",
+      poster: "/images/projects/eduquest-dashboard.png",
+      title: "EduQuest demo",
+    },
     imageAlt: "EduQuest's student dashboard with quest board and player progress",
     tech: ["Flutter", "Dart", "Riverpod", "Supabase", "Hive"],
     features: ["Teacher quiz publishing with join codes", "Offline practice, XP and streaks", "Student analytics and gradebook export"],

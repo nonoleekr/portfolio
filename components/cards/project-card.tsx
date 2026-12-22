@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LoopVideo } from "@/components/media/loop-video";
 import { ArrowUpRight, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,11 @@ export function ProjectCard({ project }: { project: Project }) {
       {project.image ? (
         <div className={cn("relative aspect-[16/11] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
           <div className="relative h-full overflow-hidden rounded-lg border border-black/10 shadow-lg">
-            <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
+            {project.previewVideo ? (
+              <LoopVideo preview={project.previewVideo} />
+            ) : (
+              <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
+            )}
           </div>
         </div>
       ) : (

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search filter sample</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 10px; background: #edf2fb; color: #182342; font: 15px/1.4 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 14px; background: #fff; border: 1px solid #dce5f4; border-radius: 16px; box-shadow: 0 6px 20px #14285009; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -1.1px; }
+    .pill { padding: 5px 10px; border-radius: 100px; background: #e8efff; color: #234fb7; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 10px; }
+    label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; color: #435373; }
+    input, select { width: 100%; min-width: 0; height: 40px; border: 1px solid #b7c8e4; border-radius: 8px; background: white; color: #182342; font: 600 15px system-ui, sans-serif; padding: 0 10px; }
+    input:focus, select:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .result { display: flex; justify-content: space-between; align-items: center; margin: 9px 0 5px; font-size: 12px; font-weight: 700; color: #435373; }
+    button { border: 0; background: transparent; color: #2459ca; font: inherit; cursor: pointer; padding: 3px 4px; }
+    button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .table { min-height: 138px; overflow: hidden; border: 1px solid #dce5f4; border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+    th { background: #f1f5fc; color: #435373; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    td, th { padding: 6px 12px; border-bottom: 1px solid #e9eef7; }
+    td { font-weight: 600; }
+    th:first-child { width: 65%; }
+    tbody tr:last-child td { border: 0; }
+    .active { color: #206843; } .draft { color: #95621d; }
+    .empty { text-align: center; color: #53627a; padding: 22px; }
+    .sql { margin-top: 8px; border-radius: 8px; padding: 9px 11px; background: #15243f; color: #d9e5f8; }
+    .sql strong { display: block; margin-bottom: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #a9bfdf; }
+    code { display: block; overflow-wrap: anywhere; font: 12px/1.35 Consolas, monospace; }
+    #params { margin-top: 4px; color: #93e3bc; }
+    @media (max-width: 430px) { body { padding: 8px; } main { padding: 12px; } h1 { font-size: 20px; } .filters { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Search filters</h1><span class="pill">Sample data</span></header>
+    <div class="filters">
+      <label>Keyword<input id="keyword" type="search" placeholder="Search project name" autocomplete="off"></label>
+      <label>Status<select id="status"><option value="All">All statuses</option><option value="Active">Active</option><option value="Draft">Draft</option></select></label>
+    </div>
+    <div class="result"><span id="count" aria-live="polite"></span><button id="clear" type="button">Reset filters</button></div>
+    <div class="table">
+      <table><thead><tr><th scope="col">Project</th><th scope="col">Status</th></tr></thead><tbody id="results"></tbody></table>
+    </div>
+    <div class="sql"><strong>SQL example · bound parameters</strong><code>SELECT name, status FROM projects<br>WHERE LOWER(name) LIKE ? AND (? = 'All' OR status = ?);</code><code id="params"></code></div>
+  </main>
+  <script>
+    // Fictional records only. This standalone prototype runs entirely in the browser.
+    // The SQL example illustrates a server-side parameterized query;
+    // no company data, database credentials, or real database are used.
+    const projects = [
+      { name: 'Web storefront', status: 'Active' },
+      { name: 'Mobile quiz', status: 'Active' },
+      { name: 'Web dashboard', status: 'Draft' },
+      { name: 'Network monitor', status: 'Active' },
+    ];
+    const keyword = document.querySelector('#keyword');
+    const status = document.querySelector('#status');
+    const results = document.querySelector('#results');
+    document.querySelector('#clear').addEventListener('click', () => {
+      keyword.value = '';
+      status.value = 'All';
+      render();
+    });
+    function render() {
+      const query = keyword.value.trim().toLowerCase();
+      const selected = status.value;
+      const matches = projects.filter(project =>
+        project.name.toLowerCase().includes(query) &&
+        (selected === 'All' || project.status === selected)
+      );
+      results.replaceChildren();
+      for (const project of matches) {
+        const row = results.insertRow();
+        row.insertCell().textContent = project.name;
+        const state = row.insertCell();
+        state.textContent = project.status;
+        state.className = project.status.toLowerCase();
+      }
+      if (!matches.length) {
+        const cell = results.insertRow().insertCell();
+        cell.colSpan = 2;
+        cell.className = 'empty';
+        cell.textContent = 'No matching projects';
+      }
+      document.querySelector('#count').textContent = `${matches.length} of ${projects.length} projects`;
+      document.querySelector('#params').textContent = JSON.stringify([`%${query}%`, selected, selected]);
+    }
+    keyword.addEventListener('input', render);
+    status.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
