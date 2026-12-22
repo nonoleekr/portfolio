@@ -13,8 +13,8 @@ export const experience: ExperienceItem[] = [
       "Manage club finances through the Corporate Engagement & Treasury team, including budget planning, financial reporting, and transaction reconciliation.",
     summary: "Treasury management and AI-assisted transaction logging.",
     metrics: [
-      { value: "RM16,520", label: "Incoming event funds" },
-      { value: "RM7,345", label: "SVP activity income" },
+      { value: "RM16,520", shortValue: "RM16.5k", label: "Incoming event funds" },
+      { value: "RM7,345", shortValue: "RM7.3k", label: "SVP activity income" },
       { value: "+193%", label: "Health Week revenue growth" },
     ],
     highlights: [

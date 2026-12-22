@@ -60,7 +60,7 @@ export interface ExperienceItem {
   description: string;
   highlights: string[];
   summary?: string;
-  metrics?: { value: string; label: string }[];
+  metrics?: { value: string; shortValue?: string; label: string }[];
   tech?: string[];
   link?: string;
 }

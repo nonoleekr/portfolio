@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, BrainCircuit, Code2, LayoutTemplate, Server, ShieldHalf, Wrench, type LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { skillCategories } from "@/data/skills";
+import { featuredLanguages, skillCategories } from "@/data/skills";
 
 const icons: Record<string, LucideIcon> = { Code2, LayoutTemplate, Server, BrainCircuit, ShieldHalf, Wrench };
 const featuredSkills: Record<string, string[]> = {
-  languages: ["TypeScript", "JavaScript", "Python", "Java", "Dart"],
+  languages: featuredLanguages,
   frontend: ["React", "Next.js", "Flutter", "Tailwind CSS"],
   backend: ["Node.js", "Express", "REST APIs", "PostgreSQL", "SQLite"],
   "ai-ml": ["TensorFlow", "TensorFlow Lite", "OpenAI APIs", "RAG"],

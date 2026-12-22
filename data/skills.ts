@@ -1,5 +1,7 @@
 import type { SkillCategory } from "@/types";
 
+export const featuredLanguages = ["TypeScript", "JavaScript", "Python", "Java", "Dart"];
+
 export const skillCategories: SkillCategory[] = [
   {
     id: "languages",

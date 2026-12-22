@@ -32,7 +32,7 @@ export function Experience() {
                       {item.metrics.map((metric) => (
                         <div key={metric.label} className="flex min-w-0 flex-col rounded-xl bg-secondary/60 px-2.5 py-3 last:col-span-2 sm:last:col-span-1">
                           <dt className="order-2 mt-1 text-xs leading-snug text-muted-foreground">{metric.label}</dt>
-                          <dd className="order-1 text-xl font-bold tracking-tight tabular-nums text-primary lg:text-2xl">{metric.value}</dd>
+                          <dd title={metric.shortValue ? metric.value : undefined} className="order-1 text-xl font-bold tracking-tight tabular-nums text-primary lg:text-2xl">{metric.shortValue ?? metric.value}</dd>
                         </div>
                       ))}
                     </dl>

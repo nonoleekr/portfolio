@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowRight, Download, Github, GraduationCap, Linkedin, 
 
 import { Button } from "@/components/ui/button";
 import { internship, personal } from "@/data/personal";
+import { featuredLanguages } from "@/data/skills";
 import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
@@ -20,7 +21,11 @@ export function Hero() {
             {personal.name}<span className="text-primary">.</span>
           </h1>
           <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Software Engineer</p>
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg">I build web, mobile and network applications.</p>
+          <ul aria-label="Programming languages" className="mt-4 flex flex-wrap gap-2">
+            {featuredLanguages.map((language) => (
+              <li key={language} className="rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground">{language}</li>
+            ))}
+          </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button size="lg" className="h-11 px-4 sm:h-12 sm:px-7" asChild><Link href="/#projects">View projects <ArrowDownRight className="size-4" /></Link></Button>
             <Button size="lg" className="h-11 px-4 sm:h-12 sm:px-7" variant="outline" asChild><a href={withBasePath(personal.resumeUrl)} download><Download className="size-4" /> Resume PDF</a></Button>
