@@ -16,6 +16,7 @@ import { education, experience } from "@/data/experience";
 import { personal } from "@/data/personal";
 import { buildMetadata } from "@/lib/seo";
 import { withBasePath } from "@/lib/utils";
+import styles from "./resume.module.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Resume",
@@ -30,11 +31,14 @@ export default function ResumePage() {
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">Resume</span>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{personal.name}</h1>
           <p className="text-muted-foreground">Software Engineer</p>
-          <Button size="lg" asChild>
-            <a href={withBasePath(personal.resumeUrl)} download>
-              <Download className="size-4" /> Download PDF
-            </a>
-          </Button>
+          <div className={styles.download}>
+            <Button size="lg" asChild>
+              <a href={withBasePath(personal.resumeUrl)} download>
+                <Download className="size-4" /> Download PDF
+              </a>
+            </Button>
+            <span aria-hidden="true" className={styles.bubble}>Resume</span>
+          </div>
         </Reveal>
 
         <div className="mt-14 space-y-10">
