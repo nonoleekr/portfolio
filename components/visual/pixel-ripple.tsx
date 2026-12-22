@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const PIXEL_SIZE = 8;
 const SUBPIXELS = 4;
-const SPOTLIGHT_RADIUS = 155;
+const SPOTLIGHT_RADIUS = 100;
 const LEVELS = 14;
 
 type Point = { x: number; y: number };
@@ -24,9 +24,9 @@ export function PixelRipple() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const surface = canvas?.parentElement;
+    const surface = document.documentElement;
     const context = canvas?.getContext("2d");
-    if (!canvas || !surface || !context) return;
+    if (!canvas || !context) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -143,7 +143,7 @@ export function PixelRipple() {
     surface.addEventListener("pointermove", onPointerMove, { passive: true });
     surface.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("scroll", clear, { passive: true });
+    // The canvas uses viewport coordinates; scrolling does not move the spotlight.
     document.addEventListener("visibilitychange", clear);
     motion.addEventListener("change", resize);
     pointer.addEventListener("change", resize);
@@ -153,7 +153,6 @@ export function PixelRipple() {
       surface.removeEventListener("pointermove", onPointerMove);
       surface.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", clear);
       document.removeEventListener("visibilitychange", clear);
       motion.removeEventListener("change", resize);
       pointer.removeEventListener("change", resize);
