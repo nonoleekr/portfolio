@@ -1,73 +1,48 @@
-"use client";
-
-import { motion } from "framer-motion";
-import {
-  BrainCircuit,
-  Code2,
-  LayoutTemplate,
-  Server,
-  ShieldHalf,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
-
-import { Reveal } from "@/components/animations/reveal";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { ArrowUpRight, BrainCircuit, Code2, LayoutTemplate, Server, ShieldHalf, Wrench, type LucideIcon } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { skillCategories } from "@/data/skills";
-import { staggerContainer, fadeInUp } from "@/lib/animations";
 
-const icons: Record<string, LucideIcon> = {
-  Code2,
-  LayoutTemplate,
-  Server,
-  BrainCircuit,
-  ShieldHalf,
-  Wrench,
+const icons: Record<string, LucideIcon> = { Code2, LayoutTemplate, Server, BrainCircuit, ShieldHalf, Wrench };
+const featuredSkills: Record<string, string[]> = {
+  languages: ["TypeScript", "JavaScript", "Python", "Java", "Dart"],
+  frontend: ["React", "Next.js", "Flutter", "Tailwind CSS"],
+  backend: ["Node.js", "Express", "REST APIs", "PostgreSQL", "SQLite"],
+  "ai-ml": ["TensorFlow", "TensorFlow Lite", "OpenAI APIs", "RAG"],
+  cybersecurity: ["Wireshark", "Burp Suite", "Ghidra", "SQLMap"],
+  tools: ["Git", "Docker", "GitHub Actions", "Vitest", "Playwright"],
 };
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 py-12 sm:py-16">
+    <section id="skills" className="scroll-mt-24 border-y bg-secondary/20 py-9 sm:py-12">
       <div className="container max-w-6xl">
-        <Reveal className="max-w-2xl">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Technical skills</h2>
-          <p className="mt-4 text-muted-foreground">
-            Tools I use across application development, networking, AI and security coursework.
-          </p>
-        </Reveal>
-
-        <motion.div
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
+          <Link href="/resume#skills" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">All skills <ArrowUpRight className="size-4" /></Link>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
           {skillCategories.map((category) => {
             const Icon = icons[category.icon] ?? Code2;
+            const names = new Set(category.skills.map((skill) => skill.name));
+            const skills = (featuredSkills[category.id] ?? Array.from(names).slice(0, 5)).filter((skill) => names.has(skill));
+            const remaining = category.skills.length - skills.length;
             return (
-              <motion.div key={category.id} variants={fadeInUp}>
-                <Card className="h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <CardHeader>
-                    <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <Icon className="size-5" />
-                    </div>
-                    <CardTitle className="pt-2">{category.title}</CardTitle>
-                    <CardDescription>{category.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex flex-wrap gap-1.5">
-                    {category.skills.map((skill) => (
-                      <Badge key={skill.name} variant="secondary" className="font-normal">
-                        {skill.name}
-                      </Badge>
-                    ))}
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <Card key={category.id} className="h-full rounded-2xl">
+                <CardContent className="flex h-full flex-col gap-3 p-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon aria-hidden className="size-5" /></span>
+                    <h3 className="font-semibold">{category.title}</h3>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {skills.map((skill) => <span key={skill} className="rounded-md bg-secondary px-2 py-1 text-xs">{skill}</span>)}
+                    {remaining > 0 && <Link href="/resume#skills" className="rounded-md px-2 py-1 text-xs font-semibold text-primary hover:underline" aria-label={`View ${remaining} more ${category.title} skills`}>+{remaining}</Link>}
+                  </div>
+                </CardContent>
+              </Card>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

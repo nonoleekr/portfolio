@@ -1,56 +1,48 @@
 import Image from "next/image";
-import { ArrowUpRight, Check, Github } from "lucide-react";
+import { ArrowUpRight, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Project } from "@/types";
-import { withBasePath } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 
-const statusLabel: Record<Project["status"], string> = {
-  completed: "Completed",
-  "in-progress": "In progress",
-  concept: "Concept",
+const previewStyles: Record<string, string> = {
+  netpulse: "from-slate-800 to-slate-950",
+  cartiva: "from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-emerald-900",
+  eduquest: "from-indigo-50 to-amber-100 dark:from-indigo-950 dark:to-indigo-900",
 };
 
 export function ProjectCard({ project }: { project: Project }) {
+  const Icon = project.tags.includes("Mobile") ? Smartphone : project.tags.includes("Networking") ? Network : project.tags.includes("Cybersecurity") ? ShieldCheck : project.tags.includes("Web") ? Globe : Code2;
   return (
-    <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl bg-card shadow-sm transition-shadow hover:shadow-md">
-      {project.image && (
-        <div className="relative aspect-[16/10] overflow-hidden border-b bg-secondary">
-          <Image
-            src={withBasePath(project.image)}
-            alt={project.imageAlt ?? project.title}
-            fill
-            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-            className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+    <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
+      {project.image ? (
+        <div className={cn("relative aspect-[16/11] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
+          <div className="relative h-full overflow-hidden rounded-lg border border-black/10 shadow-lg">
+            <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
+          </div>
+        </div>
+      ) : (
+        <div className="relative flex aspect-[16/11] items-center justify-center overflow-hidden border-b bg-gradient-to-br from-primary/10 via-secondary to-secondary/40">
+          <div aria-hidden className="absolute inset-0 bg-grid opacity-50" />
+          <div className="relative flex size-20 items-center justify-center rounded-2xl border border-primary/20 bg-card text-primary shadow-sm"><Icon aria-hidden className="size-10" strokeWidth={1.45} /></div>
         </div>
       )}
-      <CardContent className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-medium">{project.tags[0]}</span><span aria-hidden>·</span>
-          <span>{project.year}</span><span aria-hidden>·</span>
-          <span>{statusLabel[project.status]}</span>
+      <CardContent className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
+          <span>{project.tags[0]} · {project.year}</span>
+          {project.status !== "completed" && <Badge variant="secondary" className="font-normal">{project.status === "in-progress" ? "In progress" : "Concept"}</Badge>}
         </div>
         <div>
           <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
         </div>
-        {project.contribution && (
-          <div className="rounded-lg bg-secondary/60 p-3">
-            <p className="text-xs font-semibold text-foreground">My contribution</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{project.contribution}</p>
-          </div>
-        )}
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {project.features.slice(0, 3).map((feature) => <li key={feature} className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />{feature}</li>)}
-        </ul>
         <div className="flex flex-wrap gap-1.5">
-          {project.tech.map((t) => <Badge key={t} variant="secondary" className="font-normal">{t}</Badge>)}
+          {project.tech.map((tool) => <Badge key={tool} variant="secondary" className="font-normal">{tool}</Badge>)}
         </div>
-        <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-4">
-          {project.github && <Button variant="outline" size="sm" asChild><a href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Source code</a></Button>}
-          {project.demo && <Button size="sm" asChild><a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Live demo <ArrowUpRight className="size-4" /></a></Button>}
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-3">
+          {project.github && <Button variant="outline" size="sm" asChild><a href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a></Button>}
+          {project.demo && <Button size="sm" asChild><a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Demo <ArrowUpRight className="size-4" /></a></Button>}
         </div>
       </CardContent>
     </Card>

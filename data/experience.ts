@@ -11,6 +11,12 @@ export const experience: ExperienceItem[] = [
     endDate: "Present",
     description:
       "Manage club finances through the Corporate Engagement & Treasury team, including budget planning, financial reporting, and transaction reconciliation.",
+    summary: "Treasury management and AI-assisted transaction logging.",
+    metrics: [
+      { value: "RM16,520", label: "Incoming event funds" },
+      { value: "RM7,345", label: "SVP activity income" },
+      { value: "+193%", label: "Health Week revenue growth" },
+    ],
     highlights: [
       "Managed RM16,520 in incoming event funds, including collaborative events, a 233% increase compared with 2025.",
       "Recorded RM7,345 in SVP activity income, representing 48% year-on-year growth, excluding funds held for other clubs.",
@@ -28,6 +34,7 @@ export const experience: ExperienceItem[] = [
     startDate: "January 2026",
     endDate: "May 2026",
     description: "Collaborated with fellow interns to prototype advanced search filters addressing limitations in the existing search functionality.",
+    summary: "Prototyped advanced search filters with JavaScript and sample SQL queries.",
     highlights: [
       "Designed and prototyped enhanced search functionality using JavaScript and sample SQL queries.",
       "Supported project communication, scheduling, and operational requirements across digital initiatives.",
@@ -73,6 +80,7 @@ export const education: EducationItem[] = [
     degree: "Bachelor of CS (Honours) - Mobile Computing & Networking",
     startDate: "September 2024",
     endDate: "May 2027",
+    gpa: "3.43",
     description:
       "Focused on mobile application development and computer networking. CGPA: 3.43. Earned the Dean's List for May 2025 with a GPA of 3.55. Participated in the UCSI CTF Hackathon in 2025 and developed an AI agent to help analyze and solve Capture the Flag challenges at the 2026 event.",
   },
@@ -82,6 +90,7 @@ export const education: EducationItem[] = [
     degree: "Diploma in Information Technology",
     startDate: "September 2021",
     endDate: "May 2024",
+    gpa: "3.39",
     description:
       "Graduated with a CGPA of 3.39. Built a foundation in Python, Java, programming logic, and web development. Contributed to a KABEL Collaboration Future Ready Hackathon project addressing real-world business challenges.",
   },

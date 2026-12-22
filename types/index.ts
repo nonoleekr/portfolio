@@ -59,6 +59,8 @@ export interface ExperienceItem {
   endDate: string | "Present";
   description: string;
   highlights: string[];
+  summary?: string;
+  metrics?: { value: string; label: string }[];
   tech?: string[];
   link?: string;
 }

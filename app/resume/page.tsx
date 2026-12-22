@@ -40,7 +40,7 @@ export default function ResumePage() {
 
         <div className="mt-14 space-y-10">
           <Reveal>
-            <Card>
+            <Card id="skills" className="scroll-mt-24">
               <CardContent className="p-6">
                 <h2 className="mb-4 text-lg font-semibold">Skills</h2>
                 <div className="space-y-4">
@@ -62,7 +62,7 @@ export default function ResumePage() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <Card>
+            <Card id="experience" className="scroll-mt-24">
               <CardContent className="p-6">
                 <h2 className="mb-2 text-lg font-semibold">Experience</h2>
                 <Accordion type="single" collapsible className="w-full">
@@ -99,7 +99,7 @@ export default function ResumePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Card>
+            <Card id="education" className="scroll-mt-24">
               <CardContent className="p-6">
                 <h2 className="mb-4 text-lg font-semibold">Education</h2>
                 <div className="space-y-4">

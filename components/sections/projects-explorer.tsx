@@ -13,7 +13,7 @@ export function ProjectsExplorer() {
   const tags = getAllTags();
   const search = query.trim().toLowerCase();
   const filtered = projects.filter((p) => {
-    const matchesQuery = !search || [p.title, p.description, ...p.tech, ...p.tags].some((text) => text.toLowerCase().includes(search));
+    const matchesQuery = !search || [p.title, p.description, p.contribution ?? "", ...p.features, ...p.tech, ...p.tags].some((text) => text.toLowerCase().includes(search));
     return matchesQuery && (!activeTag || p.tags.includes(activeTag));
   });
 
@@ -38,7 +38,7 @@ export function ProjectsExplorer() {
       {filtered.length === 0 ? (
         <p className="rounded-lg border p-8 text-center text-muted-foreground">No projects match your filters.</p>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {filtered.map((project) => <ProjectCard key={project.slug} project={project} />)}
         </div>
       )}
