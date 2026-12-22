@@ -4,9 +4,7 @@ import { useEffect, useRef } from "react";
 
 const PIXEL_SIZE = 8;
 const SUBPIXELS = 4;
-const FRAME_INTERVAL = 1000 / 40;
-const FIELD_WIDTH = 225;
-const FIELD_HEIGHT = 160;
+const SPOTLIGHT_RADIUS = 155;
 const LEVELS = 14;
 
 type Point = { x: number; y: number };
@@ -20,7 +18,7 @@ const palette = Array.from({ length: LEVELS + 1 }, (_, level) =>
   `rgba(70, 168, 247, ${(level / LEVELS) * 0.29})`
 );
 
-/** A continuous pixel wave field with flowing crests and a cursor-driven envelope. */
+/** A stationary radial pixel spotlight that animates only in response to pointer input. */
 export function PixelRipple() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -71,55 +69,44 @@ export function PixelRipple() {
         return;
       }
 
-      const elapsed = lastDraw ? now - lastDraw : FRAME_INTERVAL;
-      if (elapsed < FRAME_INTERVAL) {
-        frame = window.requestAnimationFrame(render);
-        return;
-      }
-      const dt = Math.min(elapsed, 80);
+      const dt = lastDraw ? Math.min(now - lastDraw, 50) : 1000 / 60;
       lastDraw = now;
 
-      // Smoothly track the pointer; the wave field remains a continuous surface.
+      // Follow the pointer briefly, then snap to its exact position and stop rendering.
       if (target) {
-        const follow = 1 - Math.exp(-dt / 68);
+        const follow = 1 - Math.exp(-dt / 38);
         center.x += (target.x - center.x) * follow;
         center.y += (target.y - center.y) * follow;
+        if (Math.hypot(target.x - center.x, target.y - center.y) < 0.25) {
+          center = { ...target };
+        }
       }
       const desiredStrength = target ? 1 : 0;
-      strength += (desiredStrength - strength) * (1 - Math.exp(-dt / (target ? 110 : 145)));
+      strength += (desiredStrength - strength) * (1 - Math.exp(-dt / (target ? 80 : 125)));
       if (!target && strength < 0.015) {
         clear();
         return;
       }
+      if (target && strength > 0.995) strength = 1;
 
       context!.clearRect(0, 0, canvas!.width, canvas!.height);
-      const stretch = target ? Math.min(70, Math.hypot(target.x - center.x, target.y - center.y) * 0.28) : 0;
-      const radiusX = FIELD_WIDTH + stretch;
-      const radiusY = FIELD_HEIGHT + stretch * 0.32;
-      const minX = Math.max(0, Math.floor((center.x - radiusX) / cellWidth));
-      const maxX = Math.min(columns - 1, Math.ceil((center.x + radiusX) / cellWidth));
-      const minY = Math.max(0, Math.floor((center.y - radiusY) / cellHeight));
-      const maxY = Math.min(rows - 1, Math.ceil((center.y + radiusY) / cellHeight));
-      const time = now / 1000;
+      const minX = Math.max(0, Math.floor((center.x - SPOTLIGHT_RADIUS) / cellWidth));
+      const maxX = Math.min(columns - 1, Math.ceil((center.x + SPOTLIGHT_RADIUS) / cellWidth));
+      const minY = Math.max(0, Math.floor((center.y - SPOTLIGHT_RADIUS) / cellHeight));
+      const maxY = Math.min(rows - 1, Math.ceil((center.y + SPOTLIGHT_RADIUS) / cellHeight));
 
       for (let row = minY; row <= maxY; row++) {
         const y = (row + 0.5) * cellHeight;
-        const dy = (y - center.y) / radiusY;
+        const dy = (y - center.y) / SPOTLIGHT_RADIUS;
         for (let column = minX; column <= maxX; column++) {
           const x = (column + 0.5) * cellWidth;
-          const dx = (x - center.x) / radiusX;
-          const distance = dx * dx + dy * dy;
+          const dx = (x - center.x) / SPOTLIGHT_RADIUS;
+          const distance = Math.hypot(dx, dy);
           if (distance >= 1) continue;
 
-          // Directional, gently warped crests intersect like an ocean surface,
-          // rather than creating separate circular ripples at pointer positions.
-          const bend = Math.sin(x * 0.018 - time * 0.85) * 1.25;
-          const swell = Math.sin(y * 0.054 + x * 0.025 + bend - time * 3.1);
-          const crossWave = Math.sin(x * 0.044 - y * 0.024 + time * 1.8);
-          const height = (swell * 0.72 + crossWave * 0.28 + 1) * 0.5;
-          const crest = 0.12 + smoothstep((height - 0.12) / 0.8) * 0.88;
-          const falloff = Math.pow(1 - distance, 1.45);
-          const level = Math.round(LEVELS * strength * falloff * crest);
+          // The brightness of each square depends only on distance from the cursor.
+          const falloff = smoothstep(1 - distance);
+          const level = Math.round(LEVELS * strength * falloff);
           if (level < 1) continue;
 
           context!.fillStyle = palette[Math.min(LEVELS, level)]!;
@@ -127,18 +114,29 @@ export function PixelRipple() {
         }
       }
 
-      frame = window.requestAnimationFrame(render);
+      const settled = target && strength === 1 && center.x === target.x && center.y === target.y;
+      if (!settled) frame = window.requestAnimationFrame(render);
+      else lastDraw = 0;
+    }
+
+    function scheduleFrame() {
+      if (frame === null) {
+        lastDraw = 0;
+        frame = window.requestAnimationFrame(render);
+      }
     }
 
     function onPointerMove(event: PointerEvent) {
       if (!enabled() || (event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
+      if (target?.x === event.clientX && target.y === event.clientY) return;
       target = { x: event.clientX, y: event.clientY };
       if (!center) center = { ...target };
-      if (frame === null) frame = window.requestAnimationFrame(render);
+      scheduleFrame();
     }
 
     function onPointerLeave() {
       target = null;
+      if (center) scheduleFrame();
     }
 
     resize();
