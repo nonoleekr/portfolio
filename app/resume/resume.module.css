@@ -4,47 +4,24 @@
   align-items: center;
 }
 
-.bubble {
-  --bubble-color: #fff1b9;
-  --bubble-border: #e4bd59;
+.annotation {
   position: absolute;
-  left: calc(100% + 12px);
-  top: -3px;
-  isolation: isolate;
-  z-index: 1;
+  left: calc(100% + 15px);
+  top: 3px;
   white-space: nowrap;
-  border: 1px solid var(--bubble-border);
-  border-radius: 0.9rem 1rem 1rem 0.65rem;
-  background: var(--bubble-color);
-  color: #60420c;
-  box-shadow: 2px 3px 0 #ddaf4c50;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.82rem;
+  color: hsl(var(--primary));
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.6;
   transform: rotate(-8deg);
   transform-origin: bottom left;
   pointer-events: none;
   animation: cheeky-bounce 1.9s ease-in-out 1 both;
 }
 
-.bubble::before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  top: 15px;
-  width: 11px;
-  height: 11px;
-  z-index: -1;
-  background: var(--bubble-color);
-  border-left: 1px solid var(--bubble-border);
-  border-bottom: 1px solid var(--bubble-border);
-  transform: rotate(45deg) skew(-7deg, -7deg);
-  border-radius: 0 0 0 2px;
-}
-
-.download:hover .bubble,
-.download:focus-within .bubble {
+.download:hover .annotation,
+.download:focus-within .annotation {
   animation: cheeky-wiggle 0.55s ease-out 1 both;
 }
 
@@ -63,26 +40,17 @@
 }
 
 @media (max-width: 639px) {
-  .bubble {
-    top: calc(100% + 12px);
+  .annotation {
+    top: calc(100% + 8px);
     left: calc(50% + 14px);
     transform-origin: top left;
-  }
-
-  .bubble::before {
-    left: 14px;
-    top: -6px;
-    border: 0;
-    border-top: 1px solid var(--bubble-border);
-    border-left: 1px solid var(--bubble-border);
-    border-radius: 2px 0 0 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble,
-  .download:hover .bubble,
-  .download:focus-within .bubble {
+  .annotation,
+  .download:hover .annotation,
+  .download:focus-within .annotation {
     animation: none;
   }
 }
