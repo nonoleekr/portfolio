@@ -39,7 +39,7 @@ export const projects: Project[] = [
     image: "/images/projects/eduquest-dashboard.png",
     previewVideo: {
       src: "/videos/eduquest-demo.mp4",
-      poster: "/images/projects/eduquest-dashboard.png",
+      poster: "/videos/eduquest-demo-poster.png",
       title: "EduQuest demo",
     },
     imageAlt: "EduQuest's student dashboard with quest board and player progress",
