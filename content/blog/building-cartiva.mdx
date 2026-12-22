@@ -1,0 +1,41 @@
+---
+title: "Building Cartiva: Beyond the Shopping Cart"
+date: "2026-12-22"
+excerpt: "An e-commerce build that explores account-owned carts, transaction-safe checkout, order history, and a separate admin portal."
+category: "Full-Stack"
+tags: ["Cartiva", "React", "TypeScript", "Express", "PostgreSQL"]
+author: "Ronald Lee"
+coverImage: "/images/projects/cartiva-storefront.png"
+---
+
+A shopping cart looks simple from the customer's side. Add a product, adjust the quantity, check out, and wait for the order. Cartiva gave me a reason to explore what needs to happen behind those screens to make the workflow consistent.
+
+I built a React and TypeScript storefront, an Express API, a PostgreSQL database and a separate admin portal. The catalog uses fictional products, prices are in Malaysian ringgit, and checkout is simulated. No real payment is collected.
+
+![Cartiva storefront showing a product catalog, search and category filters](../../images/projects/cartiva-storefront.png)
+
+## The server owns the cart
+
+Rather than making the browser responsible for the final price, Cartiva keeps the cart associated with the signed-in account. Product quantities and availability are checked by the server, and prices are represented using integer sen instead of relying on floating-point arithmetic for money.
+
+That separation makes a difference when the same account is used in different sessions or a product changes while somebody is shopping. The interface can display a convenient estimate, but the server has the responsibility for calculating valid totals.
+
+## Checkout is more than a button
+
+Between reviewing a cart and confirming an order, prices or stock can change. Cartiva first prepares a checkout quote and then rechecks cart state, product availability and pricing when the customer submits the simulated order. PostgreSQL transactions coordinate order creation, inventory updates and cart changes so a partial failure does not leave them inconsistent.
+
+The request also has an idempotency key, which means that repeating a successful checkout request does not create a second order. The original order can be returned when the same request is retried. Purchased items and shipping details are saved as snapshots, so later profile or product changes do not rewrite order history.
+
+## Building the other side of the store
+
+The admin portal is part of the same project for a reason. A product must be created, managed and published before it appears in the storefront. Admins can manage categories, stock and product visibility; they can also move placed orders through processing, shipping and delivery. A customer can follow these changes in My Orders.
+
+Working across both views reinforced a useful distinction: a database record, its current editing state and the state visible to customers are not necessarily the same thing. Cartiva keeps draft and published product visibility separate so changing a form does not immediately change the storefront.
+
+## What I would build on next
+
+Cartiva's current demo exercises the full order workflow without accepting money. A commercial version would need payment-provider integration, payment-event verification, reconciliation, stronger operational processes and independent release checks. Those are deliberately outside the current demo scope.
+
+The lesson from Cartiva is that e-commerce is a data consistency problem as much as a UI problem. The best checkout experience depends on a predictable relationship between prices, stock, orders and fulfillment.
+
+[Try the Cartiva demo](https://cartiva-demo.onrender.com/) or [explore the source code](https://github.com/nonoleekr/Cartiva). Use fictional details when trying the simulated checkout.
