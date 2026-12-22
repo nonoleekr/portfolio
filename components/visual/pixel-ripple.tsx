@@ -6,6 +6,7 @@ const PIXEL_SIZE = 8;
 const SUBPIXELS = 4;
 const SPOTLIGHT_RADIUS = 155;
 const LEVELS = 14;
+const SURFACE_SELECTOR = '[data-spotlight-surface], [class*="rounded"][class*="bg-"]';
 
 type Point = { x: number; y: number };
 
@@ -14,19 +15,30 @@ const smoothstep = (value: number) => {
   const t = clamp(value, 0, 1);
   return t * t * (3 - 2 * t);
 };
-const palette = Array.from({ length: LEVELS + 1 }, (_, level) =>
+const bluePalette = Array.from({ length: LEVELS + 1 }, (_, level) =>
   `rgba(70, 168, 247, ${(level / LEVELS) * 0.29})`
 );
 
-/** A stationary radial pixel spotlight that animates only in response to pointer input. */
+const grayPalette = Array.from({ length: LEVELS + 1 }, (_, level) =>
+  `rgba(156, 163, 175, ${(level / LEVELS) * 0.36})`
+);
+
+/** A continuous radial pixel grid, blue behind the page and gray over its surfaces. */
 export function PixelRipple() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overlayRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const overlay = overlayRef.current;
     const surface = canvas?.parentElement;
     const context = canvas?.getContext("2d");
-    if (!canvas || !surface || !context) return;
+    const overlayContext = overlay?.getContext("2d");
+    if (!canvas || !overlay || !surface || !context || !overlayContext) return;
+
+    // The outermost rounded visual surfaces form the foreground mask.
+    const surfaces = Array.from(surface.querySelectorAll<HTMLElement>(SURFACE_SELECTOR))
+      .filter((element) => !element.parentElement?.closest(SURFACE_SELECTOR));
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -49,6 +61,7 @@ export function PixelRipple() {
       center = target = null;
       strength = 0;
       context!.clearRect(0, 0, canvas!.width, canvas!.height);
+      overlayContext!.clearRect(0, 0, overlay!.width, overlay!.height);
     }
 
     function resize() {
@@ -60,6 +73,38 @@ export function PixelRipple() {
       cellHeight = Math.max(height, 1) / rows;
       canvas!.width = columns * SUBPIXELS;
       canvas!.height = rows * SUBPIXELS;
+      overlay!.width = canvas!.width;
+      overlay!.height = canvas!.height;
+    }
+
+    function foregroundMask(x: number, y: number) {
+      const path = new Path2D();
+      const scaleX = SUBPIXELS / cellWidth;
+      const scaleY = SUBPIXELS / cellHeight;
+      for (const element of surfaces) {
+        const rect = element.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0
+          || rect.right < x - SPOTLIGHT_RADIUS || rect.left > x + SPOTLIGHT_RADIUS
+          || rect.bottom < y - SPOTLIGHT_RADIUS || rect.top > y + SPOTLIGHT_RADIUS) continue;
+
+        const style = getComputedStyle(element);
+        // Match each actual curved corner, not a rectangular approximation.
+        const radius = (value: string) => {
+          const [horizontal = "0", vertical = horizontal] = value.split(" ");
+          const resolve = (part: string, size: number) =>
+            Math.max(0, (Number.parseFloat(part) || 0) * (part.endsWith("%") ? size / 100 : 1));
+          return {
+            x: Math.min(rect.width / 2, resolve(horizontal, rect.width)) * scaleX,
+            y: Math.min(rect.height / 2, resolve(vertical, rect.height)) * scaleY,
+          };
+        };
+        path.roundRect(rect.left * scaleX, rect.top * scaleY, rect.width * scaleX,
+          rect.height * scaleY, [
+            radius(style.borderTopLeftRadius), radius(style.borderTopRightRadius),
+            radius(style.borderBottomRightRadius), radius(style.borderBottomLeftRadius),
+          ]);
+      }
+      return path;
     }
 
     function render(now: number) {
@@ -90,6 +135,10 @@ export function PixelRipple() {
       if (target && strength > 0.995) strength = 1;
 
       context!.clearRect(0, 0, canvas!.width, canvas!.height);
+      overlayContext!.clearRect(0, 0, overlay!.width, overlay!.height);
+      const mask = foregroundMask(center.x, center.y);
+      overlayContext!.save();
+      overlayContext!.clip(mask);
       const minX = Math.max(0, Math.floor((center.x - SPOTLIGHT_RADIUS) / cellWidth));
       const maxX = Math.min(columns - 1, Math.ceil((center.x + SPOTLIGHT_RADIUS) / cellWidth));
       const minY = Math.max(0, Math.floor((center.y - SPOTLIGHT_RADIUS) / cellHeight));
@@ -109,10 +158,22 @@ export function PixelRipple() {
           const level = Math.round(LEVELS * strength * falloff);
           if (level < 1) continue;
 
-          context!.fillStyle = palette[Math.min(LEVELS, level)]!;
+          const shade = Math.min(LEVELS, level);
+          context!.fillStyle = bluePalette[shade]!;
+          overlayContext!.fillStyle = grayPalette[shade]!;
           context!.fillRect(column * SUBPIXELS, row * SUBPIXELS, SUBPIXELS - 1, SUBPIXELS - 1);
+          overlayContext!.fillRect(column * SUBPIXELS, row * SUBPIXELS, SUBPIXELS - 1, SUBPIXELS - 1);
         }
       }
+
+      overlayContext!.restore();
+
+      // Replace the background color at these exact spots, including translucent badges.
+      context!.save();
+      context!.globalCompositeOperation = "destination-out";
+      context!.fillStyle = "#000";
+      context!.fill(mask);
+      context!.restore();
 
       const settled = target && strength === 1 && center.x === target.x && center.y === target.y;
       if (!settled) frame = window.requestAnimationFrame(render);
@@ -161,11 +222,19 @@ export function PixelRipple() {
   }, []);
 
   return (
+    <>
     <canvas
       ref={canvasRef}
       aria-hidden="true"
       data-pixel-ripple
       className="pointer-events-none fixed inset-0 -z-10 h-full w-full [image-rendering:pixelated] motion-reduce:hidden"
     />
+    <canvas
+      ref={overlayRef}
+      aria-hidden="true"
+      data-pixel-spotlight-overlay
+      className="pointer-events-none fixed inset-0 z-10 h-full w-full [image-rendering:pixelated] motion-reduce:hidden"
+    />
+    </>
   );
 }
