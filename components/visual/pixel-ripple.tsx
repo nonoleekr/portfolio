@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 
 const PIXEL_SIZE = 8;
-const SUBPIXELS = 4;
+const SUBPIXELS = 12;
+const DOT_RADIUS = SUBPIXELS * 0.375;
 const SPOTLIGHT_RADIUS = 100;
 const LEVELS = 14;
 
@@ -18,7 +19,7 @@ const palette = Array.from({ length: LEVELS + 1 }, (_, level) =>
   `rgba(70, 168, 247, ${(level / LEVELS) * 0.29})`
 );
 
-/** A stationary radial pixel spotlight that animates only in response to pointer input. */
+/** A stationary radial dot spotlight that animates only in response to pointer input. */
 export function PixelRipple() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -104,13 +105,15 @@ export function PixelRipple() {
           const distance = Math.hypot(dx, dy);
           if (distance >= 1) continue;
 
-          // The brightness of each square depends only on distance from the cursor.
+          // The brightness of each dot depends only on distance from the cursor.
           const falloff = smoothstep(1 - distance);
           const level = Math.round(LEVELS * strength * falloff);
           if (level < 1) continue;
 
           context!.fillStyle = palette[Math.min(LEVELS, level)]!;
-          context!.fillRect(column * SUBPIXELS, row * SUBPIXELS, SUBPIXELS - 1, SUBPIXELS - 1);
+          context!.beginPath();
+          context!.arc((column + 0.5) * SUBPIXELS, (row + 0.5) * SUBPIXELS, DOT_RADIUS, 0, Math.PI * 2);
+          context!.fill();
         }
       }
 
@@ -164,7 +167,7 @@ export function PixelRipple() {
       ref={canvasRef}
       aria-hidden="true"
       data-pixel-ripple
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full [image-rendering:pixelated] motion-reduce:hidden"
+      className="pointer-events-none fixed inset-0 -z-10 h-full w-full motion-reduce:hidden"
     />
   );
 }
