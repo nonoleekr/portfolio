@@ -37,7 +37,7 @@ export default function ResumePage() {
                 <Download className="size-4" /> Download PDF
               </a>
             </Button>
-            <span aria-hidden="true" className={styles.annotation}>Resume</span>
+            <span aria-hidden="true" className={styles.bubble}>Resume</span>
           </div>
         </Reveal>
 
