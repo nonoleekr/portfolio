@@ -6,6 +6,7 @@ const PIXEL_SIZE = 8;
 const SUBPIXELS = 4;
 const SPOTLIGHT_RADIUS = 155;
 const LEVELS = 14;
+const IDLE_DELAY_MS = 90;
 const SURFACE_SELECTOR = '[data-spotlight-surface], [class*="rounded"][class*="bg-"]';
 
 type Point = { x: number; y: number };
@@ -23,7 +24,7 @@ const grayPalette = Array.from({ length: LEVELS + 1 }, (_, level) =>
   `rgba(156, 163, 175, ${(level / LEVELS) * 0.36})`
 );
 
-/** A continuous radial pixel grid, blue behind the page and gray over its surfaces. */
+/** A motion-activated radial pixel grid that fades when the pointer stops. */
 export function PixelRipple() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
@@ -46,6 +47,7 @@ export function PixelRipple() {
     let center: Point | null = null;
     let strength = 0;
     let frame: number | null = null;
+    let idleTimer: number | null = null;
     let lastDraw = 0;
     let columns = 1;
     let rows = 1;
@@ -54,7 +56,13 @@ export function PixelRipple() {
 
     const enabled = () => !motion.matches && pointer.matches && !document.hidden;
 
+    function cancelIdleTimer() {
+      if (idleTimer !== null) window.clearTimeout(idleTimer);
+      idleTimer = null;
+    }
+
     function clear() {
+      cancelIdleTimer();
       if (frame !== null) window.cancelAnimationFrame(frame);
       frame = null;
       lastDraw = 0;
@@ -117,7 +125,7 @@ export function PixelRipple() {
       const dt = lastDraw ? Math.min(now - lastDraw, 50) : 1000 / 60;
       lastDraw = now;
 
-      // Follow the pointer briefly, then snap to its exact position and stop rendering.
+      // Follow the pointer briefly, then snap to its exact position.
       if (target) {
         const follow = 1 - Math.exp(-dt / 38);
         center.x += (target.x - center.x) * follow;
@@ -127,7 +135,7 @@ export function PixelRipple() {
         }
       }
       const desiredStrength = target ? 1 : 0;
-      strength += (desiredStrength - strength) * (1 - Math.exp(-dt / (target ? 80 : 125)));
+      strength += (desiredStrength - strength) * (1 - Math.exp(-dt / (target ? 55 : 60)));
       if (!target && strength < 0.015) {
         clear();
         return;
@@ -192,10 +200,13 @@ export function PixelRipple() {
       if (target?.x === event.clientX && target.y === event.clientY) return;
       target = { x: event.clientX, y: event.clientY };
       if (!center) center = { ...target };
+      cancelIdleTimer();
+      idleTimer = window.setTimeout(onPointerLeave, IDLE_DELAY_MS);
       scheduleFrame();
     }
 
     function onPointerLeave() {
+      cancelIdleTimer();
       target = null;
       if (center) scheduleFrame();
     }
