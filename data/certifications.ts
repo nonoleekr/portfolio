@@ -1,14 +1,6 @@
 import type { Award, Certification } from "@/types";
 
-const ministry = "Ministry of Digital Malaysia";
-
 export const certifications: Certification[] = [
-  { id: "blockchain", title: "Introduction to Blockchain", organization: ministry, date: "2026-09" },
-  { id: "cloud", title: "Introduction to Cloud Computing", organization: ministry, date: "2026-09" },
-  { id: "cybersecurity", title: "Introduction to Cybersecurity", organization: ministry, date: "2026-09" },
-  { id: "gen-ai", title: "Introduction to Generative AI", organization: ministry, date: "2026-09" },
-  { id: "quantum", title: "Introduction to Quantum Computing", organization: ministry, date: "2026-09" },
-  { id: "ai", title: "Introduction to Artificial Intelligence", organization: ministry, date: "2026-08" },
   {
     id: "ucsi-ctf",
     title: "Certificate of Participation in CTF Hackathon",

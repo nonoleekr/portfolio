@@ -1,84 +1,35 @@
-import { GraduationCap, Sparkles, Target } from "lucide-react";
-
+import Link from "next/link";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { education } from "@/data/experience";
-import { personal } from "@/data/personal";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-12 sm:py-16">
+    <section id="about" className="scroll-mt-24 py-9 sm:py-12">
       <div className="container max-w-6xl">
-        <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">About me</h2>
-        </Reveal>
-
-        <div className="mt-7 grid gap-5 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
-            <Card className="h-full">
-              <CardContent className="flex h-full flex-col gap-6 p-8">
-                <div className="flex items-center gap-2 text-primary">
-                  <Sparkles className="size-5" />
-                  <h3 className="font-semibold">Introduction</h3>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">{personal.bio}</p>
-
-                <div className="mt-2 flex items-center gap-2 text-primary">
-                  <Target className="size-5" />
-                  <h3 className="font-semibold">Career goals</h3>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  I want to deepen my engineering skills through hands-on development, code reviews, testing and collaboration with a product team.
-                </p>
-              </CardContent>
-            </Card>
-          </Reveal>
-
-          <Reveal delay={0.1} className="lg:col-span-3">
-            <Card className="h-full">
-              <CardContent className="flex h-full flex-col gap-6 p-8">
-                <div className="flex items-center gap-2 text-primary">
-                  <GraduationCap className="size-5" />
-                  <h3 className="font-semibold">Education</h3>
-                </div>
-
-                <ol className="relative space-y-8 border-l border-border pl-6">
-                  {education.map((item) => (
-                    <li key={item.id} className="relative">
-                      <span className="absolute -left-[27px] top-1 size-3 rounded-full border-2 border-background bg-primary" />
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h4 className="text-sm font-semibold">{item.degree}</h4>
-                        <span className="text-xs text-muted-foreground">
-                          {item.startDate} — {item.endDate}
-                        </span>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        {item.institution}
-                        {item.field && ` · ${item.field}`}
-                      </p>
-                      {item.description && (
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {item.description}
-                        </p>
-                      )}
-                      {item.courses && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {item.courses.map((course) => (
-                            <span
-                              key={course}
-                              className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground"
-                            >
-                              {course}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </CardContent>
-            </Card>
-          </Reveal>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Education</h2>
+          <Link href="/resume#education" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Details <ArrowUpRight className="size-4" /></Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {education.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.06}>
+              <Card className="h-full rounded-2xl">
+                <CardContent className="flex h-full flex-col gap-4 p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><GraduationCap aria-hidden className="size-6" /></span>
+                    {item.gpa && <div className="text-right"><p className="text-2xl font-bold tabular-nums tracking-tight">{item.gpa}</p><p className="text-xs text-muted-foreground">CGPA</p></div>}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold leading-snug">{item.degree}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{item.institution}</p>
+                  </div>
+                  <p className="mt-auto border-t pt-3 text-xs text-muted-foreground">{item.startDate} – {item.endDate}</p>
+                </CardContent>
+              </Card>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

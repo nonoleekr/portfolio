@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     slug: "netpulse",
     title: "NetPulse",
-    description: "A local-first dashboard for monitoring HTTP, TCP and ICMP targets, latency and outages.",
+    description: "Network monitoring with latency and outage tracking.",
     contribution: "I built a monitoring pipeline with one check at a time per target and persisted results in SQLite across restarts.",
     image: "/images/projects/netpulse-dashboard.png",
     imageAlt: "NetPulse dashboard showing real probe results and latency charts",
@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     slug: "cartiva",
     title: "Cartiva",
-    description: "A full-stack e-commerce demo with a storefront, simulated checkout and separate admin portal.",
+    description: "E-commerce storefront with simulated checkout and admin portal.",
     contribution: "I built an account-owned cart and a checkout flow that rechecks prices and stock when an order is placed.",
     image: "/images/projects/cartiva-storefront.png",
     imageAlt: "Cartiva storefront with product search, category filters and sample products",
@@ -35,8 +35,13 @@ export const projects: Project[] = [
   {
     slug: "eduquest",
     title: "EduQuest",
-    description: "A cross-platform, game-inspired learning platform for teachers to publish quizzes and students to practice.",
+    description: "Game-inspired learning platform with quizzes and offline practice.",
     image: "/images/projects/eduquest-dashboard.png",
+    previewVideo: {
+      src: "/videos/eduquest-demo.mp4",
+      poster: "/videos/eduquest-demo-poster.png",
+      title: "EduQuest demo",
+    },
     imageAlt: "EduQuest's student dashboard with quest board and player progress",
     tech: ["Flutter", "Dart", "Riverpod", "Supabase", "Hive"],
     features: ["Teacher quiz publishing with join codes", "Offline practice, XP and streaks", "Student analytics and gradebook export"],

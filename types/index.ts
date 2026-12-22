@@ -31,6 +31,13 @@ export interface SkillCategory {
   skills: SkillItem[];
 }
 
+export interface VideoPreview {
+  src: string;
+  poster: string;
+  title: string;
+  sampleUrl?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -38,6 +45,7 @@ export interface Project {
   longDescription?: string;
   contribution?: string;
   imageAlt?: string;
+  previewVideo?: VideoPreview;
   image: string;
   tech: string[];
   features: string[];
@@ -59,6 +67,9 @@ export interface ExperienceItem {
   endDate: string | "Present";
   description: string;
   highlights: string[];
+  summary?: string;
+  previewVideo?: VideoPreview;
+  metrics?: { value: string; shortValue?: string; label: string }[];
   tech?: string[];
   link?: string;
 }

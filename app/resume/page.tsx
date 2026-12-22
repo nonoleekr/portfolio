@@ -8,15 +8,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
+import { ResumeSkills } from "@/components/sections/resume-skills";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { awards, certifications } from "@/data/certifications";
 import { education, experience } from "@/data/experience";
 import { personal } from "@/data/personal";
-import { skillCategories } from "@/data/skills";
 import { buildMetadata } from "@/lib/seo";
 import { withBasePath } from "@/lib/utils";
+import styles from "./resume.module.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Resume",
@@ -30,39 +30,28 @@ export default function ResumePage() {
         <Reveal className="flex flex-col items-center gap-4 text-center">
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">Resume</span>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{personal.name}</h1>
-          <p className="max-w-lg text-muted-foreground">{personal.titles.join(" · ")}</p>
-          <Button size="lg" asChild>
-            <a href={withBasePath(personal.resumeUrl)} download>
-              <Download className="size-4" /> Download PDF
-            </a>
-          </Button>
+          <p className="text-muted-foreground">Software Engineer</p>
+          <div className={styles.download}>
+            <Button size="lg" asChild>
+              <a href={withBasePath(personal.resumeUrl)} download>
+                <Download className="size-4" /> Download PDF
+              </a>
+            </Button>
+            <span aria-hidden="true" className={styles.bubble}>Resume</span>
+          </div>
         </Reveal>
 
         <div className="mt-14 space-y-10">
           <Reveal>
-            <Card>
+            <Card id="skills" className="scroll-mt-24">
               <CardContent className="p-6">
-                <h2 className="mb-4 text-lg font-semibold">Skills</h2>
-                <div className="space-y-4">
-                  {skillCategories.map((cat) => (
-                    <div key={cat.id}>
-                      <p className="mb-2 text-sm font-medium text-muted-foreground">{cat.title}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cat.skills.map((s) => (
-                          <Badge key={s.name} variant="secondary" className="font-normal">
-                            {s.name}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <ResumeSkills />
               </CardContent>
             </Card>
           </Reveal>
 
           <Reveal delay={0.05}>
-            <Card>
+            <Card id="experience" className="scroll-mt-24">
               <CardContent className="p-6">
                 <h2 className="mb-2 text-lg font-semibold">Experience</h2>
                 <Accordion type="single" collapsible className="w-full">
@@ -99,7 +88,7 @@ export default function ResumePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <Card>
+            <Card id="education" className="scroll-mt-24">
               <CardContent className="p-6">
                 <h2 className="mb-4 text-lg font-semibold">Education</h2>
                 <div className="space-y-4">

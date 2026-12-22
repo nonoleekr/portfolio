@@ -1,0 +1,39 @@
+---
+title: "Building NetPulse: When Is a Network Really Down?"
+date: "2026-12-22"
+excerpt: "How I built a local-first network monitor with real probes, persistent history, and a dashboard that distinguishes measurements from outages."
+category: "Networking"
+tags: ["NetPulse", "TypeScript", "React", "Networking", "SQLite"]
+author: "Ronald Lee"
+coverImage: "/images/projects/netpulse-dashboard.png"
+---
+
+NetPulse is a network monitoring project that turns a simple question into something measurable: is a service reachable right now, and how has its reliability changed over time? I used it to connect the networking concepts I study with the challenges of building a full-stack application.
+
+![NetPulse dashboard with HTTP, TCP and ICMP monitors and latency measurements](../../images/projects/netpulse-dashboard.png)
+
+## Three probes, one monitoring pipeline
+
+Different checks answer different questions. An HTTP probe can tell me whether a web service responds successfully. A TCP connection tests whether a particular port accepts a connection. ICMP measures whether a host responds to a ping, subject to network policy and operating-system permissions. None of them provides a complete picture by itself.
+
+Instead of building separate applications for each protocol, I used a common monitoring pipeline in TypeScript and Express. The scheduler performs one check at a time per monitor, records the result and latency in SQLite through Prisma, and makes the result available to a React dashboard. Preventing overlapping checks is particularly useful when a response is slower than the scheduled interval.
+
+## What the history actually means
+
+One failed packet does not necessarily mean a service is down. NetPulse records completed attempts and uses consecutive failures to identify outage transitions. It keeps successful and failed measurements separate from periods where no measurement was taken, rather than counting every missing sample as downtime.
+
+The dashboard also distinguishes sampled availability from duration-based availability when outage records are available. That distinction matters: snapshots of a service can only describe what was observed at the time of the check. The database preserves results across application restarts, making it possible to compare recent performance with earlier behavior.
+
+## Real-time updates and local testing
+
+I use REST for authoritative data and WebSocket notifications to tell the dashboard when to reload a measurement. A reconnect triggers synchronization instead of assuming that every notification arrived. This keeps the UI from treating a temporary connection failure as lost monitoring data.
+
+The project includes isolated HTTP and TCP fixtures for automated checks, alongside ICMP loopback tests on Windows. That gives me a controlled way to exercise failures without relying on an unrelated website going offline. TypeScript checks, automated tests, CI and local Docker packaging support repeatable development.
+
+## What comes next
+
+NetPulse is currently a local-first portfolio project, not a hosted monitoring service. Public deployment and cross-device agents still require additional authentication and transport-security work. Keeping those limitations explicit is part of making the tool trustworthy.
+
+The main takeaway is that good monitoring starts with honest measurements. A useful dashboard should make uncertainty visible instead of presenting every red indicator as proof of a known root cause.
+
+[Explore the NetPulse source code](https://github.com/nonoleekr/NetPulse).

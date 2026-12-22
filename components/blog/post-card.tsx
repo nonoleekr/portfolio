@@ -1,15 +1,22 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { BlogPostMeta } from "@/types";
+import { withBasePath } from "@/lib/utils";
 
 export function PostCard({ post }: { post: BlogPostMeta }) {
   return (
     <Link href={`/blog/${post.slug}`} className="block h-full">
-      <Card className="group h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-        <CardContent className="flex h-full flex-col gap-4 p-6">
+      <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+        {post.coverImage && (
+          <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-secondary">
+            <Image src={withBasePath(post.coverImage)} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none" />
+          </div>
+        )}
+        <CardContent className="flex flex-1 flex-col gap-4 p-6">
           <div className="flex items-center justify-between">
             <Badge variant="accent">{post.category}</Badge>
             <span className="flex items-center gap-1 text-xs text-muted-foreground">

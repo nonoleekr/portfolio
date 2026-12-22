@@ -1,0 +1,41 @@
+---
+title: "Building EduQuest: Making Quiz Practice Feel Like a Game"
+date: "2026-12-22"
+excerpt: "A Flutter learning platform that combines offline quizzes, teacher-authored assignments, RPG-inspired progression and server-side grading."
+category: "Flutter"
+tags: ["EduQuest", "Flutter", "Dart", "Supabase", "Hive"]
+author: "Ronald Lee"
+coverImage: "/images/projects/eduquest-dashboard.png"
+---
+
+EduQuest is a cross-platform education quiz app with a 16-bit RPG-inspired interface. It combines two different workflows: teachers create and publish quizzes, while students join assigned quizzes or practice independently. The idea is to make practice feel more like completing a small quest than filling out another form.
+
+![EduQuest student dashboard with quest board, quiz categories and player progress](../../images/projects/eduquest-dashboard.png)
+
+## Designing two distinct experiences
+
+Teachers need tools for managing questions, publishing quizzes, and reviewing submissions. Students need a simple way to find a quiz, answer questions and understand their results. EduQuest uses six-character join codes to connect a published quiz with its students, while teachers have a dedicated workspace for quiz authoring and analytics.
+
+Question import also supports CSV and JSON with preview and duplicate handling. Teachers can inspect per-quiz submission statistics and copy a gradebook as CSV. That makes the learning platform about both the classroom workflow and the student experience.
+
+## Why offline practice is a separate workflow
+
+I built EduQuest with Flutter and Riverpod for the client, Hive for local persistence, and Supabase for authentication and cloud quiz data. A student can practice from a local question bank using category-based or mixed quizzes, even without access to the cloud service.
+
+Local practice and a submitted teacher quiz have different requirements. Practice can work from a cached, pre-seeded question bank, but a connected assignment needs reliable validation and grading. Treating them as separate flows allows offline learning without pretending that every cloud operation works without a connection.
+
+## Don't send the answer key with the questions
+
+Client-side grading is convenient for solo practice, but a connected teacher quiz should not expose its answer key before a student submits an attempt. Supabase Row Level Security restricts access to protected quiz and answer data. PostgreSQL functions handle quiz delivery and server-side grading in cloud mode, returning the appropriate results after submission.
+
+The backend, rather than a visual restriction in the Flutter interface, owns that authorization boundary. This is an important distinction for any application with different user roles. It does not make assessments immune to cheating, but it avoids giving a connected student unrestricted access to the underlying answer key.
+
+## Making progress visible
+
+XP, levels, daily streaks and achievement badges give students feedback about repeated practice. The pixel-style design system ties those elements together, including separate light and dark themes and navigation that adapts to desktop and mobile. The goal is to communicate progress clearly while keeping the quiz itself readable.
+
+EduQuest also supports a seeded local demo mode without cloud keys. That makes it possible to explore both roles and the sample quiz without setting up a backend. The project uses automated Flutter analysis and tests in its CI workflow.
+
+The biggest lesson was to give the two quiz flows the right boundaries: offline practice should remain accessible, classroom grading should remain controlled by the server, and gamification should support the learning experience rather than distract from it.
+
+[Try EduQuest](https://eduquest-quiz-2026.web.app) or [explore the Flutter source code](https://github.com/nonoleekr/EDU-Quest).

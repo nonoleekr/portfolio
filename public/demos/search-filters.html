@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People search sample</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    body { margin: 0; padding: 10px; background: #edf2fb; color: #182342; font: 14px/1.35 system-ui, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 10px 13px; background: #fff; border: 1px solid #dce5f4; border-radius: 16px; box-shadow: 0 6px 20px #14285009; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    h1 { font-size: 24px; line-height: 1; letter-spacing: -.8px; margin: 0; }
+    .pill { padding: 5px 9px; border-radius: 100px; background: #e8efff; color: #234fb7; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0,1fr)); gap: 6px; }
+    label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: #435373; }
+    input, select { width: 100%; min-width: 0; height: 33px; border: 1px solid #b7c8e4; border-radius: 7px; background: white; color: #182342; font: 600 12px system-ui, sans-serif; padding: 0 6px; }
+    input:focus, select:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .result { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 5px; font-size: 11px; font-weight: 700; color: #435373; }
+    button { border: 0; background: transparent; color: #2459ca; font: inherit; cursor: pointer; padding: 2px 4px; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .table { min-height: 232px; overflow: hidden; border: 1px solid #dce5f4; border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+    th { background: #f1f5fc; color: #435373; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+    td, th { padding: 5px 7px; border-bottom: 1px solid #e9eef7; }
+    th:first-child { width: 36%; } th:nth-child(2) { width: 16%; } th:nth-child(3) { width: 9%; } th:nth-child(4) { width: 39%; }
+    tbody tr:last-child td { border: 0; }
+    .person { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .avatar { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; font-size: 10px; font-weight: 750; background: #e0e8ff; color: #364ca5; }
+    .person strong { display: block; font-size: 12px; white-space: nowrap; }
+    .location { color: #60708b; font-size: 10px; display: block; }
+    a { color: #2459ca; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+    a:hover { text-decoration: underline; }
+    .handle { display: block; font-size: 10px; color: #60708b; font-weight: 400; }
+    .empty { color: #53627a; text-align: center; padding: 24px; }
+    .notes { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; margin-top: 7px; color: #60708b; font-size: 10px; }
+    details { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: #15243f; color: #d9e5f8; }
+    summary { cursor: pointer; color: #d9e5f8; font-size: 11px; font-weight: 700; }
+    code { display: block; margin-top: 6px; overflow-wrap: anywhere; font: 11px/1.4 Consolas, monospace; }
+    #params { color: #93e3bc; }
+    @media (max-width: 460px) { body { padding: 7px; } main { padding: 10px; } h1 { font-size: 21px; } .filters { grid-template-columns: repeat(2,minmax(0,1fr)); } table, .person strong { font-size: 11px; } .avatar { display: none; } td,th { padding: 7px 4px; } th:first-child{width:34%} th:nth-child(2){width:19%} th:nth-child(3){width:10%} th:nth-child(4){width:37%} }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Find people</h1><span class="pill">Sample data</span></header>
+    <div class="filters">
+      <label>Keyword<input id="keyword" type="search" placeholder="Name, city, handle" autocomplete="off"></label>
+      <label>Gender<select id="gender"><option value="All">Any gender</option><option>Woman</option><option>Man</option><option>Nonbinary</option></select></label>
+      <label>Age<select id="age"><option value="All">Any age</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-49">35–49</option></select></label>
+      <label>Platform<select id="platform"><option value="All">Any platform</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option></select></label>
+    </div>
+    <div class="result"><span id="count" aria-live="polite"></span><button id="clear" type="button">Reset filters</button></div>
+    <div class="table">
+      <table><thead><tr><th scope="col">Name / city</th><th scope="col">Gender</th><th scope="col">Age</th><th scope="col">Social profile</th></tr></thead><tbody id="results"></tbody></table>
+    </div>
+    <div class="notes">Fictional people and example profile links only.</div>
+    <details><summary>Parameterized SQL example</summary><code>SELECT name, city, gender, age, platform, handle<br>FROM people<br>WHERE (LOWER(name) LIKE ? OR LOWER(city) LIKE ? OR LOWER(handle) LIKE ?)<br>AND (? = 'All' OR gender = ?)<br>AND age BETWEEN ? AND ?<br>AND (? = 'All' OR platform = ?);</code><code id="params"></code></details>
+  </main>
+  <script>
+    // Fictional adults, mock social profile URLs on the reserved example.com domain.
+    // This illustrative prototype performs filtering locally; it has no live database.
+    const people = [
+      { name: 'Maya L.', city: 'Kuala Lumpur', gender: 'Woman', age: 23, platform: 'Instagram', handle: 'maya.demo', color: '#e0e8ff' },
+      { name: 'Daniel K.', city: 'Petaling Jaya', gender: 'Man', age: 28, platform: 'LinkedIn', handle: 'daniel.demo', color: '#d9f3e6' },
+      { name: 'Aisha R.', city: 'Shah Alam', gender: 'Woman', age: 31, platform: 'YouTube', handle: 'aisha.demo', color: '#fde7cf' },
+      { name: 'Alex T.', city: 'Kuala Lumpur', gender: 'Nonbinary', age: 26, platform: 'TikTok', handle: 'alex.demo', color: '#f0ddfc' },
+      { name: 'Sofia M.', city: 'Petaling Jaya', gender: 'Woman', age: 22, platform: 'TikTok', handle: 'sofia.demo', color: '#ffe0e6' },
+    ];
+    const fields = Object.fromEntries(['keyword','gender','age','platform'].map(id=>[id,document.getElementById(id)]));
+    const results = document.getElementById('results');
+    const count = document.getElementById('count');
+    function render() {
+      const query = fields.keyword.value.trim().toLowerCase();
+      const gender = fields.gender.value, platform = fields.platform.value;
+      const [min,max] = fields.age.value === 'All' ? [18, 120] : fields.age.value.split('-').map(Number);
+      const matches = people.filter(person =>
+        [person.name, person.city, person.handle].some(value => value.toLowerCase().includes(query)) &&
+        (gender === 'All' || person.gender === gender) &&
+        person.age >= min && person.age <= max &&
+        (platform === 'All' || person.platform === platform)
+      );
+      results.replaceChildren();
+      for (const person of matches) {
+        const row = results.insertRow();
+        const identity = document.createElement('div'); identity.className = 'person';
+        const avatar = document.createElement('span'); avatar.className = 'avatar'; avatar.style.backgroundColor = person.color;
+        avatar.textContent = person.name.split(' ').map(word=>word[0]).join(''); avatar.setAttribute('aria-hidden','true');
+        const details = document.createElement('span');
+        const name = document.createElement('strong'); name.textContent = person.name;
+        const city = document.createElement('span'); city.className = 'location'; city.textContent = person.city;
+        details.append(name,city); identity.append(avatar,details); row.insertCell().append(identity);
+        row.insertCell().textContent = person.gender;
+        row.insertCell().textContent = person.age;
+        const link = document.createElement('a');
+        link.textContent = person.platform + ' ↗';
+        link.href = 'https://example.com/' + person.platform.toLowerCase() + '/' + encodeURIComponent(person.handle);
+        link.target = '_blank'; link.rel = 'noreferrer';
+        link.setAttribute('aria-label',person.name+' '+person.platform+' example profile');
+        const handle = document.createElement('span'); handle.className = 'handle'; handle.textContent = '@'+person.handle;
+        link.append(handle); row.insertCell().append(link);
+      }
+      if (!matches.length) {
+        const cell = results.insertRow().insertCell(); cell.colSpan = 4; cell.className = 'empty'; cell.textContent = 'No matching people';
+      }
+      count.textContent = matches.length + ' of ' + people.length + ' people';
+      document.getElementById('params').textContent = 'Parameters: '+JSON.stringify([...Array(3).fill('%'+query+'%'),gender,gender,min,max,platform,platform]);
+    }
+    fields.keyword.addEventListener('input',render);
+    for (const field of [fields.gender,fields.age,fields.platform]) field.addEventListener('change',render);
+    document.getElementById('clear').addEventListener('click', () => {
+      fields.keyword.value = ''; fields.gender.value = fields.age.value = fields.platform.value = 'All'; render();
+    });
+    render();
+  </script>
+</body>
+</html>
