@@ -41,12 +41,12 @@ export function Navbar() {
           <span className="hidden sm:inline">{personal.name}</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="nav-link py-1.5 text-sm text-muted-foreground"
             >
               {item.label}
             </Link>

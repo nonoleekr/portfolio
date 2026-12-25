@@ -38,6 +38,10 @@
     --gradient-from: hsl(217 91% 55%);
     --gradient-to: hsl(224 84% 36%);
 
+    /* Nav link gradient: used as text, so each theme gets blues that stand out on its background. */
+    --nav-from: hsl(217 91% 55%);
+    --nav-to: hsl(224 84% 36%);
+
     /* Scrollbar gradient: cyan into the primary blue, like the progress bar and gradient text. */
     --scrollbar-from: #22d3ee;
     --scrollbar-to: hsl(217 91% 55%);
@@ -72,6 +76,9 @@
     --border: 222 16% 18%;
     --input: 222 16% 18%;
     --ring: 217 91% 60%;
+
+    --nav-from: #22d3ee;
+    --nav-to: hsl(217 91% 60%);
 
     --scrollbar-track: 222 16% 16%;
   }
@@ -121,10 +128,45 @@
     transition: opacity 300ms ease;
   }
 
+  /* The gradient sits behind the text all the time; fading the text colour to transparent reveals it. */
+  .nav-link {
+    position: relative;
+    background-image: linear-gradient(90deg, var(--nav-from), var(--nav-to));
+    background-clip: text;
+    -webkit-background-clip: text;
+    transition: color 250ms ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-image: linear-gradient(90deg, var(--nav-from), var(--nav-to));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+  .nav-link:focus-visible {
+    color: transparent;
+  }
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
   /* Touch screens keep :hover after a tap, so only apply these where a pointer can really hover. */
   @media (hover: hover) {
     .btn-gradient:hover {
       background-position: 100% 0;
+    }
+
+    .nav-link:hover {
+      color: transparent;
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
     }
 
     /* Toggle buttons are excluded: a filled hover would look the same as their selected state. */
