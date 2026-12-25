@@ -18,7 +18,7 @@ export const personal: PersonalInfo = {
 };
 
 export const internship = {
-  period: "February–May 2027",
+  startDate: "February 2027",
   area: "Kuala Lumpur or Selangor",
   roles: "Software engineering · Frontend · Backend · Mobile",
 };

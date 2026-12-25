@@ -15,7 +15,7 @@ export function Hero() {
         <div className="min-w-0">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500" />
-            Available for internship · {internship.period}
+            Available for internship starting {internship.startDate}
           </p>
           <h1 className="text-5xl font-bold leading-[1.04] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             {personal.name}<span className="text-primary">.</span>
