@@ -10,7 +10,7 @@ export function Contact() {
         <div className="grid items-center gap-5 rounded-2xl border bg-gradient-to-br from-primary/5 to-card p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <h2 className="text-3xl font-bold tracking-tight">Let&apos;s connect.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Internship · {internship.period} · {internship.area}</p>
+            <p className="mt-2 text-sm text-muted-foreground">Internship starting {internship.startDate} · {internship.area}</p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
               <a href={personal.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"><Linkedin className="size-4" /> LinkedIn</a>
               <a href={personal.social.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"><Github className="size-4" /> GitHub</a>
