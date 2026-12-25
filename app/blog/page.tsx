@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Blog",
-  description: "Writing on AI, programming, Flutter, cybersecurity, and CTF writeups.",
+  description: "Writing on full-stack development, Flutter, and networking.",
 });
 
 export default function BlogPage() {
@@ -18,7 +18,7 @@ export default function BlogPage() {
         <span className="text-sm font-semibold uppercase tracking-wider text-primary">Blog</span>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Writing</h1>
         <p className="mt-4 text-muted-foreground">
-          Notes on AI, programming, Flutter, cybersecurity, and CTF writeups.
+          Notes on full-stack development, Flutter, and networking.
         </p>
       </div>
 

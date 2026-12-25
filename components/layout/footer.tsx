@@ -7,7 +7,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border">
-      <div className="container flex max-w-6xl flex-col gap-4 py-6 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="container flex max-w-6xl flex-col gap-4 py-6 sm:gap-5 lg:max-xl:pb-24 lg:flex-row lg:items-center lg:justify-between">
         <Link href="/#top" className="text-sm font-semibold tracking-tight">© {year} {personal.name}</Link>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2">
           {navItems.map((item) => <Link key={item.href} href={item.href} className="text-xs font-medium text-muted-foreground hover:text-foreground">{item.label}</Link>)}
