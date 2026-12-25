@@ -85,7 +85,8 @@ GITHUB_ACTIONS=true npm run build   # produces ./out with the /portfolio basePat
 ## Notes & known trade-offs
 
 - **Contact** uses a direct email link rather than implying that a static form delivers messages. Recruiters can also copy the displayed address or use LinkedIn.
-- **OG/Twitter preview image and favicon are SVG placeholders** (`public/images/og-image.svg`, `app/icon.svg`). Twitter's card renderer doesn't reliably accept SVG — export a PNG version if you need guaranteed social-preview rendering there.
+- **OG/Twitter preview image** is a 1200×630 PNG of the homepage hero (`public/images/og-image.png`), because LinkedIn and X don't reliably render SVG previews. Re-export it when the hero, photo or internship dates change.
+- **Favicon** is an SVG (`app/icon.svg`).
 - **PWA**: a web manifest is included (`public/manifest.webmanifest`) so the site is installable, but there's no service worker/offline caching.
 - `npm audit` flags 3 high-severity advisories in `postcss`/`sharp`, both bundled *inside* Next 15's own build tooling (not your app code) — they're only reachable via Next's image optimizer, which this project disables (`images.unoptimized: true` for static export). Fixing them requires Next 16, which is out of scope for a Next 15 build; revisit on your next major upgrade.
 
