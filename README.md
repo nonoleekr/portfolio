@@ -48,7 +48,7 @@ public/                Static assets (images, resume.pdf, manifest, favicon)
 Everything content-related lives in `data/*.ts` and `content/blog/*.mdx` — no component edits needed for routine updates:
 
 - **Personal info, internship availability, social links, resume path** — `data/personal.ts`
-- **Skills** — `data/skills.ts`
+- **Skills** — `data/skills.ts` (each `icon` names an SVG in `public/images/skills/`)
 - **Projects** — `data/projects.ts` (add an entry, drop a preview image in `public/images/projects/`)
 - **Experience & education** — `data/experience.ts`
 - **Certifications & awards** — `data/certifications.ts`

@@ -20,6 +20,8 @@ export interface PersonalInfo {
 
 export interface SkillItem {
   name: string;
+  /** File name, without .svg, in public/images/skills. */
+  icon: string;
   level?: "learning" | "proficient" | "advanced";
 }
 
