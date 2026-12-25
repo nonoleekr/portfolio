@@ -25,10 +25,10 @@ export function ScrollToTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
           className={cn(
-            "fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-lg backdrop-blur transition-colors hover:bg-secondary",
+            "btn-gradient fixed bottom-6 right-6 z-40 flex size-12 items-center justify-center rounded-full shadow-lg shadow-primary/40 ring-1 ring-white/25 transition-[background-position,box-shadow] duration-500 hover:shadow-xl hover:shadow-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
           )}
         >
-          <ArrowUp className="size-4" />
+          <ArrowUp className="size-5" strokeWidth={2.75} />
         </motion.button>
       )}
     </AnimatePresence>
