@@ -33,6 +33,15 @@
     --ring: 217 91% 55%;
 
     --radius: 0.75rem;
+
+    /* Button gradient: the light theme's primary blue into a deeper blue, in both themes, so white text stays readable. */
+    --gradient-from: hsl(217 91% 55%);
+    --gradient-to: hsl(224 84% 36%);
+
+    /* Scrollbar gradient: cyan into the primary blue, like the progress bar and gradient text. */
+    --scrollbar-from: #22d3ee;
+    --scrollbar-to: hsl(217 91% 55%);
+    --scrollbar-track: 220 13% 86%;
   }
 
   .dark {
@@ -63,6 +72,8 @@
     --border: 222 16% 18%;
     --input: 222 16% 18%;
     --ring: 217 91% 60%;
+
+    --scrollbar-track: 222 16% 16%;
   }
 }
 
@@ -82,6 +93,51 @@
 
   ::selection {
     @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer components {
+  /* Primary blue to deep blue at rest. The image is twice the button's width, so hovering slides it to the reverse. */
+  .btn-gradient {
+    color: #fff;
+    background-image: linear-gradient(90deg, var(--gradient-from), var(--gradient-to), var(--gradient-from));
+    background-size: 200% 100%;
+    background-position: 0% 0;
+  }
+
+  /* Gradient images can't be transitioned, so the fill sits on a pseudo-element that fades in. */
+  .btn-gradient-outline {
+    position: relative;
+    isolation: isolate;
+  }
+  .btn-gradient-outline::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  /* Touch screens keep :hover after a tap, so only apply these where a pointer can really hover. */
+  @media (hover: hover) {
+    .btn-gradient:hover {
+      background-position: 100% 0;
+    }
+
+    /* Toggle buttons are excluded: a filled hover would look the same as their selected state. */
+    .btn-gradient-outline:not([aria-pressed]):hover {
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-gradient-outline:not([aria-pressed]):hover::before {
+      opacity: 1;
+    }
+    .btn-gradient-outline[aria-pressed]:hover {
+      background-color: hsl(var(--secondary));
+    }
   }
 }
 
@@ -111,6 +167,27 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+}
+
+/* Gradient page scrollbar. Desktop only: phones keep their native overlay scrollbar. */
+@media (hover: hover) and (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 12px;
+  }
+  html::-webkit-scrollbar-track {
+    background: hsl(var(--scrollbar-track));
+  }
+  html::-webkit-scrollbar-thumb {
+    min-height: 48px;
+    background: linear-gradient(to bottom, var(--scrollbar-from), var(--scrollbar-to));
+  }
+
+  /* Firefox can't draw a gradient here, so it gets the solid primary blue. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: hsl(var(--primary)) hsl(var(--scrollbar-track));
+    }
   }
 }
 
