@@ -47,7 +47,7 @@ export function ResumeSkills() {
                   <div key={copy} className={styles.group}>
                     {skills.map((skill) => (
                       <Badge key={skill.name} variant="secondary" className="shrink-0 gap-2 whitespace-nowrap px-3 py-1.5 text-sm font-normal">
-                        <SkillIcon skill={skill} />
+                        <SkillIcon skill={skill} loading="eager" />
                         {skill.name}
                       </Badge>
                     ))}
