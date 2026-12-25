@@ -1,16 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { skillCategories } from "@/data/skills";
+import { withBasePath } from "@/lib/utils";
+import type { SkillItem } from "@/types";
 import styles from "./resume-skills.module.css";
 
 const rows = [skillCategories.slice(0, 3), skillCategories.slice(3)].map(
-  (categories) => categories.flatMap((category) => category.skills.map((skill) => skill.name))
+  (categories) => categories.flatMap((category) => category.skills)
 );
+
+function SkillIcon({ skill, className }: { skill: SkillItem; className: string }) {
+  return (
+    <Image src={withBasePath(`/images/skills/${skill.icon}.svg`)} alt="" width={16} height={16}
+      loading="eager" className={`${className} shrink-0 object-contain`} />
+  );
+}
 
 export function ResumeSkills() {
   const [expanded, setExpanded] = useState(false);
@@ -39,14 +49,15 @@ export function ResumeSkills() {
       {!expanded && (
         <div aria-hidden="true" className={`${styles.marquee} space-y-2 motion-reduce:hidden`}
           data-paused={paused}>
-          {rows.map((names, index) => (
+          {rows.map((skills, index) => (
             <div key={index} className={styles.viewport}>
               <div className={`${styles.track} ${index === 1 ? styles.reverse : ""}`}>
                 {[0, 1].map((copy) => (
                   <div key={copy} className={styles.group}>
-                    {names.map((name) => (
-                      <Badge key={name} variant="secondary" className="shrink-0 whitespace-nowrap px-3 py-1.5 text-sm font-normal">
-                        {name}
+                    {skills.map((skill) => (
+                      <Badge key={skill.name} variant="secondary" className="shrink-0 gap-2 whitespace-nowrap px-3 py-1.5 text-sm font-normal">
+                        <SkillIcon skill={skill} className="size-4" />
+                        {skill.name}
                       </Badge>
                     ))}
                   </div>
@@ -63,7 +74,10 @@ export function ResumeSkills() {
             <p className="mb-2 text-sm font-medium text-muted-foreground">{category.title}</p>
             <div className="flex flex-wrap gap-1.5">
               {category.skills.map((skill) => (
-                <Badge key={skill.name} variant="secondary" className="font-normal">{skill.name}</Badge>
+                <Badge key={skill.name} variant="secondary" className="gap-1.5 font-normal">
+                  <SkillIcon skill={skill} className="size-3.5" />
+                  {skill.name}
+                </Badge>
               ))}
             </div>
           </div>
