@@ -128,10 +128,10 @@
     transition: opacity 300ms ease;
   }
 
-  /* Yellow hover for an outline button. The text turns dark, because white is unreadable on yellow. */
-  .btn-hover-yellow {
-    --gradient-from: #fef08a;
-    --gradient-to: #facc15;
+  /* Light blue hover for an outline button. The text turns dark in both themes, because white is hard to read on light blue. */
+  .btn-hover-light-blue {
+    --gradient-from: #dbeafe;
+    --gradient-to: #93c5fd;
     --gradient-text: hsl(222 20% 12%);
   }
 

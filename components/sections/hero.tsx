@@ -28,7 +28,7 @@ export function Hero() {
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button size="lg" className="h-11 px-4 sm:h-12 sm:px-7" asChild><Link href="/#projects">View projects <ArrowDownRight className="size-4" /></Link></Button>
-            <Button size="lg" className="btn-hover-yellow h-11 px-4 sm:h-12 sm:px-7" variant="outline" asChild><a href={withBasePath(personal.resumeUrl)} download><Download className="size-4" /> Resume PDF</a></Button>
+            <Button size="lg" className="btn-hover-light-blue h-11 px-4 sm:h-12 sm:px-7" variant="outline" asChild><a href={withBasePath(personal.resumeUrl)} download><Download className="size-4" /> Resume PDF</a></Button>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
             <a className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground" href={personal.social.github} target="_blank" rel="noreferrer"><Github className="size-4" /> GitHub</a>
