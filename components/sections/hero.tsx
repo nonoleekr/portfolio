@@ -20,7 +20,7 @@ export function Hero() {
           <h1 className="text-5xl font-bold leading-[1.04] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
             {personal.name}<span className="text-primary">.</span>
           </h1>
-          <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Software Engineer</p>
+          <p className="gradient-text mt-3 w-fit text-2xl font-semibold tracking-tight sm:text-3xl">Software Engineer</p>
           <ul aria-label="Programming languages" className="mt-4 flex flex-wrap gap-2">
             {featuredLanguages.map((language) => (
               <li key={language} className="rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground">{language}</li>
