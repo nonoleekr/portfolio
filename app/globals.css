@@ -128,6 +128,13 @@
     transition: opacity 300ms ease;
   }
 
+  /* Yellow hover for an outline button. The text turns dark, because white is unreadable on yellow. */
+  .btn-hover-yellow {
+    --gradient-from: #fef08a;
+    --gradient-to: #facc15;
+    --gradient-text: hsl(222 20% 12%);
+  }
+
   /* The gradient sits behind the text all the time; fading the text colour to transparent reveals it. */
   .nav-link {
     position: relative;
@@ -171,7 +178,7 @@
 
     /* Toggle buttons are excluded: a filled hover would look the same as their selected state. */
     .btn-gradient-outline:not([aria-pressed]):hover {
-      color: #fff;
+      color: var(--gradient-text, #fff);
       border-color: transparent;
     }
     .btn-gradient-outline:not([aria-pressed]):hover::before {
