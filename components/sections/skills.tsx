@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, BrainCircuit, Code2, LayoutTemplate, Server, ShieldHalf, Wrench, type LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { SkillIcon } from "@/components/ui/skill-icon";
 import { featuredLanguages, skillCategories } from "@/data/skills";
 
 const icons: Record<string, LucideIcon> = { Code2, LayoutTemplate, Server, BrainCircuit, ShieldHalf, Wrench };
@@ -24,8 +25,8 @@ export function Skills() {
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
           {skillCategories.map((category) => {
             const Icon = icons[category.icon] ?? Code2;
-            const names = new Set(category.skills.map((skill) => skill.name));
-            const skills = (featuredSkills[category.id] ?? Array.from(names).slice(0, 5)).filter((skill) => names.has(skill));
+            const byName = new Map(category.skills.map((skill) => [skill.name, skill]));
+            const skills = (featuredSkills[category.id] ?? Array.from(byName.keys()).slice(0, 5)).flatMap((name) => byName.get(name) ?? []);
             const remaining = category.skills.length - skills.length;
             return (
               <Card key={category.id} className="h-full rounded-2xl">
@@ -35,7 +36,12 @@ export function Skills() {
                     <h3 className="font-semibold">{category.title}</h3>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    {skills.map((skill) => <span key={skill} className="rounded-md bg-secondary px-2 py-1 text-xs">{skill}</span>)}
+                    {skills.map((skill) => (
+                      <span key={skill.name} className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2 py-1 text-xs">
+                        <SkillIcon skill={skill} className="size-3.5" />
+                        {skill.name}
+                      </span>
+                    ))}
                     {remaining > 0 && <Link href="/resume#skills" className="rounded-md px-2 py-1 text-xs font-semibold text-primary hover:underline" aria-label={`View ${remaining} more ${category.title} skills`}>+{remaining}</Link>}
                   </div>
                 </CardContent>

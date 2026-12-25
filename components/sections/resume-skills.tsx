@@ -1,26 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SkillIcon } from "@/components/ui/skill-icon";
 import { skillCategories } from "@/data/skills";
-import { withBasePath } from "@/lib/utils";
-import type { SkillItem } from "@/types";
 import styles from "./resume-skills.module.css";
 
 const rows = [skillCategories.slice(0, 3), skillCategories.slice(3)].map(
   (categories) => categories.flatMap((category) => category.skills)
 );
-
-function SkillIcon({ skill, className }: { skill: SkillItem; className: string }) {
-  return (
-    <Image src={withBasePath(`/images/skills/${skill.icon}.svg`)} alt="" width={16} height={16}
-      loading="eager" className={`${className} shrink-0 object-contain`} />
-  );
-}
 
 export function ResumeSkills() {
   const [expanded, setExpanded] = useState(false);
@@ -56,7 +47,7 @@ export function ResumeSkills() {
                   <div key={copy} className={styles.group}>
                     {skills.map((skill) => (
                       <Badge key={skill.name} variant="secondary" className="shrink-0 gap-2 whitespace-nowrap px-3 py-1.5 text-sm font-normal">
-                        <SkillIcon skill={skill} className="size-4" />
+                        <SkillIcon skill={skill} />
                         {skill.name}
                       </Badge>
                     ))}
