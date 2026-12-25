@@ -155,6 +155,13 @@
   .nav-link:focus-visible::after {
     transform: scaleX(1);
   }
+  /* Icons draw in the text colour, so without their own colour they would vanish when it turns transparent. */
+  .nav-link svg {
+    transition: stroke 250ms ease;
+  }
+  .nav-link:focus-visible svg {
+    stroke: var(--nav-from);
+  }
 
   /* Touch screens keep :hover after a tap, so only apply these where a pointer can really hover. */
   @media (hover: hover) {
@@ -167,6 +174,9 @@
     }
     .nav-link:hover::after {
       transform: scaleX(1);
+    }
+    .nav-link:hover svg {
+      stroke: var(--nav-from);
     }
 
     /* Toggle buttons are excluded: a filled hover would look the same as their selected state. */
