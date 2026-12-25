@@ -38,11 +38,11 @@
     --gradient-from: hsl(217 91% 55%);
     --gradient-to: hsl(224 84% 36%);
 
-    /* Text gradient (nav links, .gradient-text): each theme gets blues that stand out on its background. */
-    --text-gradient-from: hsl(217 91% 55%);
-    --text-gradient-to: hsl(224 84% 36%);
+    /* Nav link gradient: used as text, so each theme gets blues that stand out on its background. */
+    --nav-from: hsl(217 91% 55%);
+    --nav-to: hsl(224 84% 36%);
 
-    /* Scrollbar gradient: cyan into the primary blue, like the progress bar. */
+    /* Scrollbar gradient: cyan into the primary blue, like the progress bar and gradient text. */
     --scrollbar-from: #22d3ee;
     --scrollbar-to: hsl(217 91% 55%);
     --scrollbar-track: 220 13% 86%;
@@ -77,8 +77,8 @@
     --input: 222 16% 18%;
     --ring: 217 91% 60%;
 
-    --text-gradient-from: #22d3ee;
-    --text-gradient-to: hsl(217 91% 60%);
+    --nav-from: #22d3ee;
+    --nav-to: hsl(217 91% 60%);
 
     --scrollbar-track: 222 16% 16%;
   }
@@ -131,7 +131,7 @@
   /* The gradient sits behind the text all the time; fading the text colour to transparent reveals it. */
   .nav-link {
     position: relative;
-    background-image: linear-gradient(90deg, var(--text-gradient-from), var(--text-gradient-to));
+    background-image: linear-gradient(90deg, var(--nav-from), var(--nav-to));
     background-clip: text;
     -webkit-background-clip: text;
     transition: color 250ms ease;
@@ -144,7 +144,7 @@
     bottom: 0;
     height: 2px;
     border-radius: 9999px;
-    background-image: linear-gradient(90deg, var(--text-gradient-from), var(--text-gradient-to));
+    background-image: linear-gradient(90deg, var(--nav-from), var(--nav-to));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 250ms ease;
@@ -196,8 +196,7 @@
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(90deg, var(--text-gradient-from), var(--text-gradient-to));
+    @apply bg-gradient-to-r from-primary via-blue-500 to-cyan-400 bg-clip-text text-transparent;
   }
 
   .glass {
