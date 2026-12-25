@@ -34,13 +34,13 @@
 
     --radius: 0.75rem;
 
-    /* Button gradient: dark enough for white text at WCAG AA (4.5:1) along its whole length. */
-    --gradient-from: #0f78d1;
-    --gradient-to: #c800d2;
+    /* Button gradient: the light theme's primary blue into a deeper blue, in both themes, so white text stays readable. */
+    --gradient-from: hsl(217 91% 55%);
+    --gradient-to: hsl(224 84% 36%);
 
-    /* Scrollbar gradient: brighter, since no text sits on it. */
-    --scrollbar-from: #169cec;
-    --scrollbar-to: #e500ee;
+    /* Scrollbar gradient: cyan into the primary blue, like the progress bar and gradient text. */
+    --scrollbar-from: #22d3ee;
+    --scrollbar-to: hsl(217 91% 55%);
     --scrollbar-track: 220 13% 86%;
   }
 
@@ -97,7 +97,7 @@
 }
 
 @layer components {
-  /* Blue to magenta at rest. The image is twice the button's width, so hovering slides it to magenta to blue. */
+  /* Primary blue to deep blue at rest. The image is twice the button's width, so hovering slides it to the reverse. */
   .btn-gradient {
     color: #fff;
     background-image: linear-gradient(90deg, var(--gradient-from), var(--gradient-to), var(--gradient-from));
@@ -183,10 +183,10 @@
     background: linear-gradient(to bottom, var(--scrollbar-from), var(--scrollbar-to));
   }
 
-  /* Firefox can't draw a gradient here, so it gets a solid colour from the middle of it. */
+  /* Firefox can't draw a gradient here, so it gets the solid primary blue. */
   @supports not selector(::-webkit-scrollbar) {
     html {
-      scrollbar-color: #7d4eed hsl(var(--scrollbar-track));
+      scrollbar-color: hsl(var(--primary)) hsl(var(--scrollbar-track));
     }
   }
 }
