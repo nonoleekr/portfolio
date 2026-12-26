@@ -11,6 +11,7 @@ export interface PersonalInfo {
   initials: string;
   titles: string[];
   tagline: string;
+  intro: string;
   bio: string;
   avatar: string;
   resumeUrl: string;
