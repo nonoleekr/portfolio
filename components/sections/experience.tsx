@@ -14,7 +14,7 @@ export function Experience() {
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Experience</h2>
           <Link href="/resume#experience" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Full experience <ArrowUpRight className="size-4" /></Link>
         </div>
-        <div className="grid gap-4 min-[900px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid gap-4 min-[900px]:grid-cols-2">
           {relevant.map((item) => {
             const Icon = item.type === "volunteer" ? Wallet : BriefcaseBusiness;
             return (
