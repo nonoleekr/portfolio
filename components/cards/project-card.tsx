@@ -46,7 +46,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.tech.map((tool) => <Badge key={tool} variant="secondary" className="font-normal">{tool}</Badge>)}
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-3">
-          {project.github && <Button variant="outline" size="sm" asChild><a href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a></Button>}
+          {project.github && <Button variant="outlineText" size="sm" asChild><a href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a></Button>}
           {project.demo && <Button size="sm" asChild><a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Demo <ArrowUpRight className="size-4" /></a></Button>}
         </div>
       </CardContent>

@@ -13,6 +13,9 @@ const buttonVariants = cva(
           "btn-gradient shadow-sm duration-500 hover:shadow-md active:scale-[0.98]",
         outline:
           "border border-border bg-background btn-gradient-outline duration-300 active:scale-[0.98]",
+        // Same hover as the hero's Resume PDF link: only the text and icon turn blue.
+        outlineText:
+          "nav-link after:hidden border border-border active:scale-[0.98]",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/70 active:scale-[0.98]",
         ghost: "hover:bg-secondary active:scale-[0.98]",
