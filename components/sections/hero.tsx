@@ -9,9 +9,9 @@ import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden">
+    <section id="top" className="screen-section relative isolate overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="container grid max-w-6xl items-center gap-8 py-9 sm:py-12 md:grid-cols-[minmax(0,1fr)_240px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12 lg:py-14">
+      <div className="container grid max-w-6xl items-center gap-8 md:grid-cols-[240px_minmax(0,auto)] md:justify-center md:gap-10 lg:grid-cols-[300px_minmax(0,auto)] lg:gap-16">
         <div className="min-w-0">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500" />
@@ -32,7 +32,7 @@ export function Hero() {
             <Link className="inline-flex items-center gap-1 text-primary hover:underline" href="/#contact">Contact <ArrowRight className="size-4" /></Link>
           </div>
         </div>
-        <aside className="flex items-center gap-4 rounded-2xl border bg-card p-3 shadow-sm md:block md:p-4" aria-label="Profile">
+        <aside className="md:order-first flex items-center gap-4 rounded-2xl border bg-card p-3 shadow-sm md:block md:p-4" aria-label="Profile">
           <div className="relative size-24 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-blue-100 to-slate-100 dark:from-blue-950 dark:to-slate-900 md:aspect-square md:size-auto">
             <Image src={withBasePath(personal.avatar)} alt="Portrait of Ronald Lee" fill sizes="(min-width: 1024px) 268px, (min-width: 768px) 208px, 96px" priority className="object-cover" />
           </div>

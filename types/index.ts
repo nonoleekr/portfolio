@@ -85,6 +85,7 @@ export interface EducationItem {
   endDate: string | "Present";
   description?: string;
   gpa?: string;
+  highlights?: string[];
   courses?: string[];
 }
 
