@@ -31,7 +31,7 @@ export const experience: ExperienceItem[] = [
     title: "IT Intern",
     organization: "YouthsToday.com",
     location: "Selangor",
-    startDate: "January 2026",
+    startDate: "Jan",
     endDate: "May 2026",
     description: "Collaborated with fellow interns to prototype advanced search filters addressing limitations in the existing search functionality.",
     summary: "Prototyped advanced search filters with JavaScript and sample SQL queries.",
