@@ -10,6 +10,7 @@ import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { CommandPalette } from "@/components/layout/command-palette";
 import { KonamiCode } from "@/components/layout/konami-code";
+import { VisitCounter } from "@/components/layout/visit-counter";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { buildMetadata, siteConfig } from "@/lib/seo";
 import { personal } from "@/data/personal";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <KonamiCode />
           </TooltipProvider>
         </ThemeProvider>
+        <VisitCounter />
       </body>
     </html>
   );
