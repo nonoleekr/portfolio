@@ -13,12 +13,12 @@ export const experience: ExperienceItem[] = [
       "Managed club finances through the Corporate Engagement & Treasury team, including budget planning, financial reporting, and transaction reconciliation.",
     summary: "Treasury management and AI-assisted transaction logging.",
     metrics: [
-      { value: "RM18,036", shortValue: "RM18.0k", label: "Incoming event funds" },
+      { value: "RM18,036", shortValue: "RM18k", label: "Incoming event funds" },
       { value: "RM8,861", shortValue: "RM8.9k", label: "SVP activity income" },
       { value: "+79%", label: "SVP income growth vs 2025" },
     ],
     highlights: [
-      "Managed RM18,036 in incoming event funds, including collaborative events, a 264% increase compared with 2025.",
+      "Managed RM18,036 in incoming event funds, including collaborative events.",
       "Recorded RM8,861 in SVP activity income, representing 79% year-on-year growth, excluding funds held for other clubs.",
       "Supported 193% revenue growth for Health Week, with 289 participant registrations.",
       "Built an AI-assisted workflow for automated transaction alerts, spreadsheet logging, and reconciliation, with financial checks under human review.",
