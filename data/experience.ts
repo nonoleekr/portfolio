@@ -84,7 +84,7 @@ export const education: EducationItem[] = [
     id: "edu-ucsi-bachelor",
     institution: "UCSI University",
     degree: "Bachelor of CS (Honours) - Mobile Computing & Networking",
-    startDate: "September 2024",
+    startDate: "Sep 2024",
     endDate: "May 2027",
     gpa: "3.43",
     description:
@@ -94,7 +94,7 @@ export const education: EducationItem[] = [
     id: "edu-ucsi-diploma",
     institution: "UCSI University",
     degree: "Diploma in Information Technology",
-    startDate: "September 2021",
+    startDate: "Sep 2021",
     endDate: "May 2024",
     gpa: "3.39",
     description:
