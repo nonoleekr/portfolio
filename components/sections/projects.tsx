@@ -5,7 +5,7 @@ import { getFeaturedProjects } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 border-y bg-secondary/30 py-9 sm:py-12">
+    <section id="projects" className="screen-section border-y bg-secondary/30">
       <div className="container max-w-6xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">Projects</h2>

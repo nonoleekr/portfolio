@@ -9,9 +9,9 @@ import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden">
+    <section id="top" className="screen-section relative isolate overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="container grid max-w-6xl items-center gap-8 py-9 sm:py-12 md:grid-cols-[minmax(0,1fr)_240px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12 lg:py-14">
+      <div className="container grid max-w-6xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_240px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
         <div className="min-w-0">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500" />

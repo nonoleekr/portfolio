@@ -104,6 +104,17 @@
 }
 
 @layer components {
+  /* Fills the window below the sticky header (h-16 plus its border), so the next section starts out of view.
+     It is a minimum: content taller than the window still grows. svh keeps this true while a phone's address bar shows. */
+  .screen-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 4rem - 1px);
+    scroll-margin-top: calc(4rem + 1px);
+    padding-block: clamp(1.5rem, 4svh, 3rem);
+  }
+
   /* Primary blue to deep blue at rest. The image is twice the button's width, so hovering slides it to the reverse. */
   .btn-gradient {
     color: #fff;

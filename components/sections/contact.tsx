@@ -5,7 +5,7 @@ import { withBasePath } from "@/lib/utils";
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 border-t py-9 sm:py-12">
+    <section id="contact" className="screen-section border-t">
       <div className="container max-w-6xl">
         <div className="grid items-center gap-5 rounded-2xl border bg-gradient-to-br from-primary/5 to-card p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>

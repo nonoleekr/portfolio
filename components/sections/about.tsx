@@ -6,7 +6,7 @@ import { education } from "@/data/experience";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-9 sm:py-12">
+    <section id="about" className="screen-section">
       <div className="container max-w-6xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Education</h2>
