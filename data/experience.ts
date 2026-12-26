@@ -89,6 +89,7 @@ export const education: EducationItem[] = [
     gpa: "3.43",
     description:
       "Focused on mobile application development and computer networking. CGPA: 3.43. Earned the Dean's List for May 2025 with a GPA of 3.55. Participated in the UCSI CTF Hackathon in 2025 and developed an AI agent to help analyze and solve Capture the Flag challenges at the 2026 event.",
+    highlights: ["Dean's List, May 2025 (GPA 3.55)", "UCSI CTF Hackathon, 2025 and 2026", "Built an AI agent for Capture the Flag challenges"],
   },
   {
     id: "edu-ucsi-diploma",
@@ -99,5 +100,6 @@ export const education: EducationItem[] = [
     gpa: "3.39",
     description:
       "Graduated with a CGPA of 3.39. Built a foundation in Python, Java, programming logic, and web development. Contributed to a KABEL Collaboration Future Ready Hackathon project addressing real-world business challenges.",
+    highlights: ["Python, Java and programming logic", "Web development", "KABEL Collaboration Future Ready Hackathon project"],
   },
 ];

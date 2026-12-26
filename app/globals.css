@@ -110,9 +110,24 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100svh - 4rem - 1px);
+    min-height: calc(100svh - 4rem - 1px - var(--below, 0px));
     scroll-margin-top: calc(4rem + 1px);
     padding-block: clamp(1.5rem, 4svh, 3rem);
+  }
+
+  /* The last section leaves room for the footer, so both share one view. These are the footer's heights at each width. */
+  .screen-section-last {
+    --below: 159px;
+  }
+  @media (min-width: 640px) {
+    .screen-section-last {
+      --below: 143px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .screen-section-last {
+      --below: 69px;
+    }
   }
 
   /* Primary blue to deep blue at rest. The image is twice the button's width, so hovering slides it to the reverse. */
