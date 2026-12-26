@@ -111,8 +111,21 @@
     flex-direction: column;
     justify-content: center;
     min-height: calc(100svh - 4rem - 1px - var(--below, 0px));
-    scroll-margin-top: calc(4rem + 1px);
     padding-block: clamp(1.5rem, 4svh, 3rem);
+  }
+
+  /* Lock onto sections, only on the page that has them. SectionScroll turns a small wheel or key press into a full move. */
+  html:has(.screen-section) {
+    scroll-snap-type: y mandatory;
+    /* The header covers this much. Padding rather than a margin on each section, so tall ones can rest at their very end. */
+    scroll-padding-top: calc(4rem + 1px);
+  }
+  .screen-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html:has(.screen-section) footer {
+    scroll-snap-align: end;
   }
 
   /* The last section leaves room for the footer, so both share one view. These are the footer's heights at each width. */
