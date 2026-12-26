@@ -73,7 +73,7 @@ The site is served at `https://<username>.github.io/portfolio/`, so `next.config
 If you rename the repo, fork it, or move to a `<username>.github.io` root repo or a custom domain, update:
 
 - `repoName` in `next.config.mjs` (or set `NEXT_PUBLIC_BASE_PATH` to override, `""` for a root/custom domain)
-- `siteConfig.url` in `lib/seo.ts`
+- `siteConfig.url` and `goatcounterUrl` in `lib/seo.ts`
 - `demo` URL for the "Portfolio Website" entry in `data/projects.ts`
 
 ### Manual export
@@ -87,6 +87,7 @@ GITHUB_ACTIONS=true npm run build   # produces ./out with the /portfolio basePat
 - **Contact** uses a direct email link rather than implying that a static form delivers messages. Recruiters can also copy the displayed address or use LinkedIn.
 - **OG/Twitter preview image** is a 1200×630 PNG of the homepage hero (`public/images/og-image.png`), because LinkedIn and X don't reliably render SVG previews. Re-export it when the hero, photo or internship dates change.
 - **Favicon** is an SVG (`app/icon.svg`).
+- **Visits** are counted with [GoatCounter](https://www.goatcounter.com) (no cookies) at https://nonoleekr.goatcounter.com. Localhost isn't counted. To leave out your own visits, open `https://nonoleekr.github.io/portfolio/#toggle-goatcounter` once in each browser you use.
 - **PWA**: a web manifest is included (`public/manifest.webmanifest`) so the site is installable, but there's no service worker/offline caching.
 - `npm audit` flags 3 high-severity advisories in `postcss`/`sharp`, both bundled *inside* Next 15's own build tooling (not your app code) — they're only reachable via Next's image optimizer, which this project disables (`images.unoptimized: true` for static export). Fixing them requires Next 16, which is out of scope for a Next 15 build; revisit on your next major upgrade.
 

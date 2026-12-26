@@ -13,6 +13,9 @@ export const siteConfig = {
   },
 };
 
+/** Where visits are counted. The dashboard is at the same address without /count. */
+export const goatcounterUrl = "https://nonoleekr.goatcounter.com/count";
+
 export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
   const title = overrides.title ?? siteConfig.name;
   const description = (overrides.description as string) ?? siteConfig.description;
