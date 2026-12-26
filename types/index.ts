@@ -87,6 +87,7 @@ export interface EducationItem {
   gpa?: string;
   highlights?: string[];
   courses?: string[];
+  image?: { src: string; alt: string };
 }
 
 export interface Certification {

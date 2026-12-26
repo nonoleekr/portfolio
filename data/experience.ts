@@ -101,5 +101,6 @@ export const education: EducationItem[] = [
     description:
       "Graduated with a CGPA of 3.39. Built a foundation in Python, Java, programming logic, and web development. Contributed to a KABEL Collaboration Future Ready Hackathon project addressing real-world business challenges.",
     highlights: ["Python, Java and programming logic", "Web development", "KABEL Collaboration Future Ready Hackathon project"],
+    image: { src: "/images/education/graduation.jpg", alt: "Ronald Lee in a graduation gown at UCSI University" },
   },
 ];
