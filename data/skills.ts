@@ -104,3 +104,16 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
 ];
+
+/** Shown in the scrolling row under the homepage intro, in this order. */
+const featuredSkillNames = [
+  ...featuredLanguages,
+  "React", "Next.js", "Flutter", "Tailwind CSS", "Node.js", "Firebase",
+  "PostgreSQL", "Supabase", "TensorFlow", "Docker", "Git", "Linux", "Figma",
+];
+
+export const featuredSkills = featuredSkillNames.map((name) => {
+  const skill = skillCategories.flatMap((category) => category.skills).find((item) => item.name === name);
+  if (!skill) throw new Error(`Featured skill "${name}" is missing from skillCategories`);
+  return skill;
+});

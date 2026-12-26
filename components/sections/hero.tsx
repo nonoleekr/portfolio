@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, Download, Github, GraduationCap, Linkedin, MapPin } from "lucide-react";
 
+import { HeroSkills } from "@/components/sections/hero-skills";
 import { Button } from "@/components/ui/button";
 import { internship, personal } from "@/data/personal";
-import { featuredLanguages } from "@/data/skills";
 import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
@@ -21,11 +21,7 @@ export function Hero() {
             {personal.name}<span className="text-primary">.</span>
           </h1>
           <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Software Engineer</p>
-          <ul aria-label="Programming languages" className="mt-4 flex flex-wrap gap-2">
-            {featuredLanguages.map((language) => (
-              <li key={language} className="rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground">{language}</li>
-            ))}
-          </ul>
+          <HeroSkills />
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button size="lg" className="h-11 px-4 sm:h-12 sm:px-7" asChild><Link href="/#projects">View projects <ArrowDownRight className="size-4" /></Link></Button>
             <a href={withBasePath(personal.resumeUrl)} download className="nav-link after:hidden mx-2 inline-flex items-center gap-2 py-1.5 text-[15px] font-medium sm:mx-4"><Download className="size-4" /> Resume PDF</a>
