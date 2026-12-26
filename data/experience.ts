@@ -7,8 +7,8 @@ export const experience: ExperienceItem[] = [
     title: "Treasurer",
     organization: "SVP Club, UCSI Student Volunteerism Programme",
     location: "Kuala Lumpur",
-    startDate: "January 2026",
-    endDate: "December 2026",
+    startDate: "Jan",
+    endDate: "Dec 2026",
     description:
       "Managed club finances through the Corporate Engagement & Treasury team, including budget planning, financial reporting, and transaction reconciliation.",
     summary: "Treasury management and AI-assisted transaction logging.",
