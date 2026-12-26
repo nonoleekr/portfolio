@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SkillIcon } from "@/components/ui/skill-icon";
 import { skillCategories } from "@/data/skills";
-import styles from "./resume-skills.module.css";
+import styles from "./skill-marquee.module.css";
 
 const rows = [skillCategories.slice(0, 3), skillCategories.slice(3)].map(
   (categories) => categories.flatMap((category) => category.skills)

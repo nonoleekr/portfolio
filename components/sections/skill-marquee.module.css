@@ -4,6 +4,11 @@
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 
+/* Cuts items off at a crisp, invisible edge instead of fading them. */
+.hardEdge {
+  mask-image: none;
+}
+
 .track {
   display: flex;
   width: max-content;
