@@ -15,10 +15,13 @@ const previewStyles: Record<string, string> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.tags.includes("Mobile") ? Smartphone : project.tags.includes("Networking") ? Network : project.tags.includes("Cybersecurity") ? ShieldCheck : project.tags.includes("Web") ? Globe : Code2;
+  const href = project.demo ?? project.github;
+  // Covers the preview for mouse and touch. Hidden from keyboards and screen readers, which have the same link in the buttons below.
+  const previewLink = href && <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />;
   return (
     <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
       {project.image ? (
-        <div className={cn("relative aspect-[16/11] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
+        <div className={cn("group/preview relative aspect-[16/11] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
           <div className="relative h-full overflow-hidden rounded-lg border border-black/10 shadow-lg">
             {project.previewVideo ? (
               <LoopVideo preview={project.previewVideo} />
@@ -26,11 +29,13 @@ export function ProjectCard({ project }: { project: Project }) {
               <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
             )}
           </div>
+          {previewLink}
         </div>
       ) : (
         <div className="relative flex aspect-[16/11] items-center justify-center overflow-hidden border-b bg-gradient-to-br from-primary/10 via-secondary to-secondary/40">
           <div aria-hidden className="absolute inset-0 bg-grid opacity-50" />
           <div className="relative flex size-20 items-center justify-center rounded-2xl border border-primary/20 bg-card text-primary shadow-sm"><Icon aria-hidden className="size-10" strokeWidth={1.45} /></div>
+          {previewLink}
         </div>
       )}
       <CardContent className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
