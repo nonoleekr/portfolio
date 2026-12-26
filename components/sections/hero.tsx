@@ -17,11 +17,10 @@ export function Hero() {
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-emerald-500" />
             Available for internship starting {internship.startDate}
           </p>
-          <h1 className="text-4xl font-bold leading-[1.04] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {personal.name}<span className="text-primary">.</span>
           </h1>
-          <p className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Software Engineer</p>
-          <p className="mt-2 max-w-[407px] text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">{personal.intro}</p>
+          <p className="mt-2 text-4xl font-bold leading-[1.04] tracking-[-0.055em] sm:text-5xl lg:text-6xl">Software Engineer</p>
           <HeroSkills />
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button size="lg" className="h-11 px-4 sm:h-12 sm:px-7" asChild><Link href="/#projects">View projects <ArrowDownRight className="size-4" /></Link></Button>
