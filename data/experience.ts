@@ -53,8 +53,8 @@ export const experience: ExperienceItem[] = [
     title: "Service Crew / Restaurant Server",
     organization: "Shabu Shabuyo",
     location: "One Utama Shopping Centre",
-    startDate: "May 2025",
-    endDate: "June 2025",
+    startDate: "May",
+    endDate: "Jun 2025",
     description: "Provided table service, explained menu items, and supported customers with their selections.",
     highlights: [
       "Recorded orders using a digital ordering system and processed cashless and cash payments.",
@@ -68,8 +68,8 @@ export const experience: ExperienceItem[] = [
     title: "Sales Assistant",
     organization: "Ninjaz Malaysia Sdn. Bhd.",
     location: "Kuala Lumpur",
-    startDate: "November 2022",
-    endDate: "December 2022",
+    startDate: "Nov",
+    endDate: "Dec 2022",
     description: "Advised customers on suitable mobile accessories based on their devices, needs, and budget.",
     highlights: [
       "Explained product features, pricing, promotions, and alternatives to support purchase decisions.",
