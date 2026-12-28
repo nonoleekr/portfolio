@@ -32,7 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className={cn("group/preview relative aspect-[16/10] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", project.previewVideo && "pt-7 sm:pt-7", previewStyles[project.slug] ?? "from-secondary to-muted")}>
           <div className={cn("relative h-full rounded-lg border border-black/10 shadow-lg", !project.previewVideo && "overflow-hidden")}>
             {project.previewVideo ? (
-              <LoopVideo preview={project.previewVideo} className="rounded-[inherit]" buttonClassName="-left-1.5 -top-7" />
+              <LoopVideo preview={project.previewVideo} className="rounded-[inherit]" buttonClassName="-left-1.5 -top-[25px]" />
             ) : (
               <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
             )}
