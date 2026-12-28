@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LoopVideo } from "@/components/media/loop-video";
-import { ArrowRight, ArrowUpRight, BookOpen, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,21 +17,22 @@ const previewStyles: Record<string, string> = {
 export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.tags.includes("Mobile") ? Smartphone : project.tags.includes("Networking") ? Network : project.tags.includes("Cybersecurity") ? ShieldCheck : project.tags.includes("Web") ? Globe : Code2;
   const href = project.demo ?? project.github;
-  // Covers the preview for mouse and touch. Hidden from keyboards and screen readers, which have the same link in the buttons below.
+  // Covers the whole preview. With a post it is the card's only link to it, so keyboards, screen readers and touch get it too.
+  // Otherwise it repeats a button below, so it is hidden from keyboards and screen readers.
   const previewLink = project.post ? (
-    <Link href={`/blog/${project.post}/`} tabIndex={-1} aria-hidden className="absolute inset-0 z-10">
-      <span className="btn-gradient absolute bottom-3 right-3 inline-flex translate-y-1 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium opacity-0 shadow-md transition-[opacity,transform] duration-200 group-hover/preview:translate-y-0 group-hover/preview:opacity-100 motion-reduce:transform-none motion-reduce:transition-none">
-        Read write-up <ArrowRight className="size-3.5" />
+    <Link href={`/blog/${project.post}/`} aria-label={`Read more about building ${project.title}`} className="group/more absolute inset-0 z-10 rounded-t-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
+      <span className="btn-gradient absolute bottom-3 right-3 inline-flex translate-y-1 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium opacity-0 shadow-md transition-[opacity,transform] duration-200 group-hover/preview:translate-y-0 group-hover/preview:opacity-100 group-focus-visible/more:translate-y-0 group-focus-visible/more:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 motion-reduce:transform-none motion-reduce:transition-none">
+        Read more <ArrowRight aria-hidden className="size-3.5" />
       </span>
     </Link>
   ) : href && <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />;
   return (
     <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
       {project.image ? (
-        <div className={cn("group/preview relative aspect-[16/10] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
-          <div className="relative h-full overflow-hidden rounded-lg border border-black/10 shadow-lg">
+        <div className={cn("group/preview relative aspect-[16/10] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", project.previewVideo && "pt-7 sm:pt-7", previewStyles[project.slug] ?? "from-secondary to-muted")}>
+          <div className={cn("relative h-full rounded-lg border border-black/10 shadow-lg", !project.previewVideo && "overflow-hidden")}>
             {project.previewVideo ? (
-              <LoopVideo preview={project.previewVideo} />
+              <LoopVideo preview={project.previewVideo} className="rounded-[inherit]" buttonClassName="-left-1.5 -top-7" />
             ) : (
               <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
             )}
@@ -60,7 +61,6 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-3 xl:gap-x-5">
           {project.github && <a className="nav-link after:hidden inline-flex h-9 items-center gap-1.5 text-[13px] font-medium" href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a>}
-          {project.post && <Link className="nav-link after:hidden inline-flex h-9 items-center gap-1.5 text-[13px] font-medium" href={`/blog/${project.post}/`} aria-label={`Write-up on building ${project.title}`}><BookOpen className="size-4" /> Write-up</Link>}
           {project.demo && <Button size="sm" asChild><a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Demo <ArrowUpRight className="size-4" /></a></Button>}
         </div>
       </CardContent>

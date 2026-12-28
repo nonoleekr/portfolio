@@ -6,7 +6,7 @@ import { Pause, Play } from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
 import type { VideoPreview } from "@/types";
 
-export function LoopVideo({ preview, className }: { preview: VideoPreview; className?: string }) {
+export function LoopVideo({ preview, className, buttonClassName }: { preview: VideoPreview; className?: string; buttonClassName?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
   const intent = useRef<"play" | "pause" | null>(null);
@@ -65,8 +65,8 @@ export function LoopVideo({ preview, className }: { preview: VideoPreview; class
   }
 
   return (
-    <div className={cn("group/video relative h-full w-full overflow-hidden", className)}>
-      <Image src={withBasePath(preview.poster)} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-contain" />
+    <div className={cn("relative h-full w-full", className)}>
+      <Image src={withBasePath(preview.poster)} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="rounded-[inherit] object-contain" />
       <video
         ref={videoRef}
         src={withBasePath(preview.src)}
@@ -76,7 +76,7 @@ export function LoopVideo({ preview, className }: { preview: VideoPreview; class
         loop
         playsInline
         preload="metadata"
-        className={cn("relative h-full w-full object-contain", frameReady && !failed ? "opacity-100" : "opacity-0")}
+        className={cn("relative h-full w-full rounded-[inherit] object-contain", frameReady && !failed ? "opacity-100" : "opacity-0")}
         onError={() => { setFailed(true); setFrameReady(false); setPlaying(false); }}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -86,7 +86,7 @@ export function LoopVideo({ preview, className }: { preview: VideoPreview; class
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${preview.title}`}
         title={playing ? "Pause video" : "Play video"}
-        className="absolute left-1.5 top-1.5 z-20 flex size-7 items-center justify-center rounded-full border border-white/30 bg-slate-950/85 text-white shadow-sm transition-colors duration-200 motion-reduce:transition-none hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className={cn("absolute left-0 top-0 z-20 flex size-7 items-center justify-center rounded-md text-primary transition-colors duration-200 motion-reduce:transition-none hover:text-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary", buttonClassName)}
       >
         {playing ? <Pause aria-hidden className="size-3.5" fill="currentColor" /> : <Play aria-hidden className="size-3.5" fill="currentColor" />}
       </button>}
