@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LoopVideo } from "@/components/media/loop-video";
-import { ArrowUpRight, BookOpen, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Github, Globe, Network, Smartphone, ShieldCheck, Code2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,7 +18,13 @@ export function ProjectCard({ project }: { project: Project }) {
   const Icon = project.tags.includes("Mobile") ? Smartphone : project.tags.includes("Networking") ? Network : project.tags.includes("Cybersecurity") ? ShieldCheck : project.tags.includes("Web") ? Globe : Code2;
   const href = project.demo ?? project.github;
   // Covers the preview for mouse and touch. Hidden from keyboards and screen readers, which have the same link in the buttons below.
-  const previewLink = href && <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />;
+  const previewLink = project.post ? (
+    <Link href={`/blog/${project.post}/`} tabIndex={-1} aria-hidden className="absolute inset-0 z-10">
+      <span className="btn-gradient absolute bottom-3 right-3 inline-flex translate-y-1 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium opacity-0 shadow-md transition-[opacity,transform] duration-200 group-hover/preview:translate-y-0 group-hover/preview:opacity-100 motion-reduce:transform-none motion-reduce:transition-none">
+        Read write-up <ArrowRight className="size-3.5" />
+      </span>
+    </Link>
+  ) : href && <a href={href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />;
   return (
     <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
       {project.image ? (

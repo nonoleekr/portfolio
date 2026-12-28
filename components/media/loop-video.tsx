@@ -86,9 +86,9 @@ export function LoopVideo({ preview, className }: { preview: VideoPreview; class
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${preview.title}`}
         title={playing ? "Pause video" : "Play video"}
-        className="absolute bottom-2 right-2 z-20 flex size-8 items-center justify-center rounded-full border border-white/30 bg-slate-950/85 text-white shadow-sm opacity-0 transition-[opacity,background-color] duration-200 ease-in-out motion-reduce:transition-none group-hover/video:opacity-100 group-hover/preview:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="absolute left-1.5 top-1.5 z-20 flex size-7 items-center justify-center rounded-full border border-white/30 bg-slate-950/85 text-white shadow-sm transition-colors duration-200 motion-reduce:transition-none hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        {playing ? <Pause aria-hidden className="size-4" fill="currentColor" /> : <Play aria-hidden className="size-4" fill="currentColor" />}
+        {playing ? <Pause aria-hidden className="size-3.5" fill="currentColor" /> : <Play aria-hidden className="size-3.5" fill="currentColor" />}
       </button>}
     </div>
   );
