@@ -52,9 +52,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="flex flex-wrap gap-1.5">
           {project.tech.map((tool) => <Badge key={tool} variant="secondary" className="font-normal">{tool}</Badge>)}
         </div>
-        <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-3">
-          {project.github && <a className="nav-link after:hidden mr-3 inline-flex h-9 items-center gap-2 text-[13px] font-medium" href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a>}
-          {project.post && <Link className="nav-link after:hidden mr-3 inline-flex h-9 items-center gap-2 text-[13px] font-medium" href={`/blog/${project.post}/`} aria-label={`Write-up on building ${project.title}`}><BookOpen className="size-4" /> Write-up</Link>}
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-3 xl:gap-x-5">
+          {project.github && <a className="nav-link after:hidden inline-flex h-9 items-center gap-1.5 text-[13px] font-medium" href={project.github} target="_blank" rel="noreferrer" aria-label={`Source code for ${project.title}`}><Github className="size-4" /> Code</a>}
+          {project.post && <Link className="nav-link after:hidden inline-flex h-9 items-center gap-1.5 text-[13px] font-medium" href={`/blog/${project.post}/`} aria-label={`Write-up on building ${project.title}`}><BookOpen className="size-4" /> Write-up</Link>}
           {project.demo && <Button size="sm" asChild><a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Live demo of ${project.title}`}>Demo <ArrowUpRight className="size-4" /></a></Button>}
         </div>
       </CardContent>
