@@ -31,8 +31,8 @@ export function Experience() {
                   {item.summary && <p className="text-sm text-muted-foreground">{item.summary}</p>}
                   {item.previewVideo && (
                     <figure className="min-w-0 space-y-2">
-                      <div className="aspect-[16/11] w-full overflow-hidden rounded-lg border min-[900px]:max-h-[max(12rem,calc(100svh-28.5rem))] bg-secondary/40">
-                        <LoopVideo preview={item.previewVideo} />
+                      <div className="aspect-[16/11] w-full overflow-hidden rounded-lg border pt-7 min-[900px]:max-h-[max(12rem,calc(100svh-28.5rem))] bg-secondary/40">
+                        <LoopVideo preview={item.previewVideo} buttonClassName="-top-7" />
                       </div>
                       <figcaption className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
                         <span>Sample prototype</span>
