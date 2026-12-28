@@ -65,7 +65,7 @@ export function LoopVideo({ preview, className, buttonClassName }: { preview: Vi
   }
 
   return (
-    <div className={cn("relative h-full w-full", className)}>
+    <div className={cn("group/video relative h-full w-full", className)}>
       <Image src={withBasePath(preview.poster)} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="rounded-[inherit] object-contain" />
       <video
         ref={videoRef}
@@ -86,7 +86,7 @@ export function LoopVideo({ preview, className, buttonClassName }: { preview: Vi
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${preview.title}`}
         title={playing ? "Pause video" : "Play video"}
-        className={cn("absolute left-0 top-0 z-20 flex size-7 items-center justify-center rounded-md text-primary transition-colors duration-200 motion-reduce:transition-none hover:text-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary", buttonClassName)}
+        className={cn("absolute left-0 top-0 z-20 flex size-7 items-center justify-center rounded-md text-primary opacity-0 transition-[opacity,color] duration-200 group-hover/video:opacity-100 group-hover/preview:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 [&_svg]:drop-shadow-[0_0_1.5px_white] motion-reduce:transition-none hover:text-primary/70 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary", buttonClassName)}
       >
         {playing ? <Pause aria-hidden className="size-3.5" fill="currentColor" /> : <Play aria-hidden className="size-3.5" fill="currentColor" />}
       </button>}

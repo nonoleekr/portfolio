@@ -29,10 +29,10 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-shadow hover:shadow-md">
       {project.image ? (
-        <div className={cn("group/preview relative aspect-[16/10] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", project.previewVideo && "pt-8 sm:pt-9", previewStyles[project.slug] ?? "from-secondary to-muted")}>
+        <div className={cn("group/preview relative aspect-[16/10] overflow-hidden border-b bg-gradient-to-br p-3 sm:p-4", previewStyles[project.slug] ?? "from-secondary to-muted")}>
           <div className={cn("relative h-full rounded-lg border border-black/10 shadow-lg", !project.previewVideo && "overflow-hidden")}>
             {project.previewVideo ? (
-              <LoopVideo preview={project.previewVideo} className="rounded-[inherit]" buttonClassName="-left-1.5 -top-[25px]" />
+              <LoopVideo preview={project.previewVideo} className="rounded-[inherit]" buttonClassName="-left-1.5 -top-[5px]" />
             ) : (
               <Image src={withBasePath(project.image)} alt={project.imageAlt ?? project.title} fill sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 100vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
             )}
