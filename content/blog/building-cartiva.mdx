@@ -24,7 +24,7 @@ That separation makes a difference when the same account is used in different se
 
 Between reviewing a cart and confirming an order, prices or stock can change. Cartiva first prepares a checkout quote and then rechecks cart state, product availability and pricing when the customer submits the simulated order. PostgreSQL transactions coordinate order creation, inventory updates and cart changes so a partial failure does not leave them inconsistent.
 
-The request also has an idempotency key, which means that repeating a successful checkout request does not create a second order. The original order can be returned when the same request is retried. Purchased items and shipping details are saved as snapshots, so later profile or product changes do not rewrite order history.
+The request also has an idempotency key, which means that repeating a successful checkout request does not create a second order. Retrying the same request returns the original order ID. Customers can save a shipping address for their next checkout. Purchased items and shipping details are saved as snapshots, so later profile or product changes do not rewrite order history.
 
 ## Building the other side of the store
 
