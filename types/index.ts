@@ -46,6 +46,8 @@ export interface Project {
   description: string;
   longDescription?: string;
   contribution?: string;
+  /** Slug of the blog post about building this project. */
+  post?: string;
   imageAlt?: string;
   previewVideo?: VideoPreview;
   image: string;
@@ -85,6 +87,7 @@ export interface EducationItem {
   endDate: string | "Present";
   description?: string;
   gpa?: string;
+  highlights?: string[];
   courses?: string[];
 }
 

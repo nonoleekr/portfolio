@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import type { HTMLMotionProps } from "framer-motion";
 
 import { fadeInUp } from "@/lib/animations";
@@ -12,27 +12,21 @@ interface RevealProps extends Omit<HTMLMotionProps<"div">, "children"> {
 }
 
 export function Reveal({ children, className, delay = 0, ...props }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return (
-      <div className={cn(className)}>
-        {children}
-      </div>
-    );
-  }
-
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={fadeInUp}
-      transition={{ delay }}
-      className={cn(className)}
-      {...props}
-    >
-      {children}
-    </motion.div>
+    // Reduced motion keeps the fade and drops the movement. Rendering a plain div instead would not match the
+    // server's HTML, which leaves the content stuck at opacity 0.
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-80px" }}
+        variants={fadeInUp}
+        transition={{ delay }}
+        className={cn(className)}
+        {...props}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }

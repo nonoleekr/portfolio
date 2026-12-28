@@ -8,13 +8,13 @@ import { withBasePath } from "@/lib/utils";
 export function Experience() {
   const relevant = experience.filter((item) => item.type === "internship" || item.type === "volunteer");
   return (
-    <section id="experience" className="scroll-mt-24 py-9 sm:py-12">
+    <section id="experience" className="screen-section">
       <div className="container max-w-6xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Experience</h2>
           <Link href="/resume#experience" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Full experience <ArrowUpRight className="size-4" /></Link>
         </div>
-        <div className="grid gap-4 min-[900px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid gap-4 min-[900px]:grid-cols-2">
           {relevant.map((item) => {
             const Icon = item.type === "volunteer" ? Wallet : BriefcaseBusiness;
             return (
@@ -31,8 +31,8 @@ export function Experience() {
                   {item.summary && <p className="text-sm text-muted-foreground">{item.summary}</p>}
                   {item.previewVideo && (
                     <figure className="min-w-0 space-y-2">
-                      <div className="aspect-[16/11] overflow-hidden rounded-lg border bg-secondary/40">
-                        <LoopVideo preview={item.previewVideo} />
+                      <div className="aspect-[16/11] w-full overflow-hidden rounded-lg border min-[900px]:max-h-[max(12rem,calc(100svh-28.5rem))] bg-secondary/40">
+                        <LoopVideo preview={item.previewVideo} buttonClassName="left-[2px] top-[3px]" />
                       </div>
                       <figcaption className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
                         <span>Sample prototype</span>

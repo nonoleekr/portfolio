@@ -13,6 +13,9 @@ export const siteConfig = {
   },
 };
 
+/** Where visits are counted. The dashboard is at the same address without /count. */
+export const goatcounterUrl = "https://nonoleekr.goatcounter.com/count";
+
 export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
   const title = overrides.title ?? siteConfig.name;
   const description = (overrides.description as string) ?? siteConfig.description;
@@ -51,10 +54,10 @@ export function buildMetadata(overrides: Partial<Metadata> = {}): Metadata {
       description,
       images: [siteConfig.ogImage],
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    // Search engines are welcome. noai and noimageai ask AI companies not to train on the page.
+    robots: "index, follow, noai, noimageai",
+    // Amazon's documented opt-out from training its AI models on a page.
+    other: { amazonbot: "noarchive" },
     manifest: `${siteConfig.url}/manifest.webmanifest`,
     ...overrides,
   };

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero";
+import { SectionScroll } from "@/components/layout/section-scroll";
 import { PixelRipple } from "@/components/visual/pixel-ripple";
 import { About } from "@/components/sections/about";
 import { Skills } from "@/components/sections/skills";
@@ -9,6 +10,7 @@ import { Contact } from "@/components/sections/contact";
 export default function HomePage() {
   return (
     <div className="relative isolate">
+      <SectionScroll />
       <PixelRipple />
       <Hero />
       <Projects />

@@ -16,7 +16,7 @@ const featuredSkills: Record<string, string[]> = {
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 border-y bg-secondary/20 py-9 sm:py-12">
+    <section id="skills" className="screen-section border-y bg-secondary/20">
       <div className="container max-w-6xl">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Technical skills</h2>
