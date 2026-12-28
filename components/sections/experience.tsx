@@ -32,7 +32,7 @@ export function Experience() {
                   {item.previewVideo && (
                     <figure className="min-w-0 space-y-2">
                       <div className="aspect-[16/11] w-full overflow-hidden rounded-lg border min-[900px]:max-h-[max(12rem,calc(100svh-28.5rem))] bg-secondary/40">
-                        <LoopVideo preview={item.previewVideo} />
+                        <LoopVideo preview={item.previewVideo} buttonClassName="left-[2px] top-[3px]" />
                       </div>
                       <figcaption className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
                         <span>Sample prototype</span>
