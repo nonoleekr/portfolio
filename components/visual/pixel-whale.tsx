@@ -9,7 +9,8 @@ const FRAME = 1000 / 30;
 const TEXT_CHECK = 300; // ms between looks at where the text is, when the page is not scrolling
 const TEXT_FADE = 5; // pixels over which the whale fades out around text
 const BEHIND_TEXT = 0.1; // how much of the whale stays visible behind text
-const TEXT = "h1, h2, h3, p, a, button, li, [data-whale-avoid]";
+// A marked area counts as one box, so hidden labels inside it are left out.
+const TEXT = ":is(h1, h2, h3, p, a, button, li):not([data-whale-avoid] *), [data-whale-avoid]";
 
 type Color = [number, number, number];
 
@@ -64,6 +65,7 @@ export function PixelWhale() {
     let opacity = new Float32Array(0);
     let textChecked = -Infinity;
     let last = 0;
+    let due = 0;
     let frame = 0;
 
     function findText() {
@@ -112,7 +114,9 @@ export function PixelWhale() {
 
     function tick(now: number) {
       frame = window.requestAnimationFrame(tick);
-      if (now - last < FRAME - 4) return;
+      if (now < due) return;
+      // Counting from the last due time keeps the average at 30 a second on any screen; after a stall it starts afresh.
+      due = Math.max(due + FRAME, now);
       if (now - textChecked > TEXT_CHECK) {
         textChecked = now;
         findText();
