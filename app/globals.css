@@ -120,6 +120,12 @@
     /* The header covers this much. Padding rather than a margin on each section, so tall ones can rest at their very end. */
     scroll-padding-top: calc(4rem + 1px);
   }
+  /* Phones, upright or sideways, scroll freely. Same query as PHONE in section-scroll.tsx. */
+  @media (pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+    html:has(.screen-section) {
+      scroll-snap-type: none;
+    }
+  }
   .screen-section {
     scroll-snap-align: start;
     scroll-snap-stop: always;

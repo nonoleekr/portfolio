@@ -8,13 +8,16 @@ const COOLDOWN = 700; // ms after a jump in which slow wheel notches still count
 const HOLD = 1100; // ms before a wheel that never stops spinning moves on again
 const MIN_WHEEL = 8; // px; ignores a finger resting on a trackpad
 const MIN_SWIPE = 30; // px
+const PHONE = "(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 500px)"; // upright or sideways; also in globals.css
 
 /**
  * Full-page scrolling: one wheel gesture, swipe or key press moves one section. The CSS scroll snapping in globals.css does
  * the locking, and handles the scrollbar and resizing. A section taller than the window scrolls normally until near its edge.
+ * Phones scroll freely, so none of this runs there.
  */
 export function SectionScroll() {
   useEffect(() => {
+    const phone = window.matchMedia(PHONE);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let moving = false;
     let movingTimer: number | undefined;
@@ -142,18 +145,32 @@ export function SectionScroll() {
       if (top !== null) jump(top);
     }
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("scrollend", stop);
-    return () => {
+    function unlisten() {
       stop();
+      touch = null;
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scrollend", stop);
+    }
+
+    // Runs again when a foldable opens or a tablet enters split screen, to stay in step with the CSS.
+    function update() {
+      unlisten();
+      if (phone.matches) return;
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("scrollend", stop);
+    }
+
+    update();
+    phone.addEventListener("change", update);
+    return () => {
+      phone.removeEventListener("change", update);
+      unlisten();
     };
   }, []);
 
