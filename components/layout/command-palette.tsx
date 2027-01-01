@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import {
   FileText,
   Github,
+  Handshake,
   Home,
   Linkedin,
   Mail,
@@ -71,6 +72,7 @@ export function CommandPalette() {
             <Command.Group heading="Navigate">
               {[
                 { label: "Home", href: "/#top", icon: Home },
+                { label: "Services", href: "/#services", icon: Handshake },
                 { label: "Skills", href: "/#skills", icon: Wrench },
                 { label: "Projects", href: "/#projects", icon: Briefcase },
                 { label: "Blog", href: "/blog", icon: Newspaper },

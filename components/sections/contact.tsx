@@ -13,9 +13,9 @@ export function Contact() {
           <div className="my-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-4xl font-bold tracking-tight lg:text-6xl">Let&apos;s connect.</h2>
-              <p className="mt-3 text-sm text-muted-foreground lg:mt-4 lg:text-lg">Internship starting {internship.startDate} · {internship.area}</p>
+              <p className="mt-3 text-sm text-muted-foreground lg:mt-4 lg:text-lg">Internship starting {internship.startDate} · {internship.area} · Open to client projects</p>
             </div>
-            <Button size="lg" className="lg:h-14 lg:px-9 lg:text-base" asChild><a href={`mailto:${personal.social.email}?subject=Software%20engineering%20internship`}><Mail className="size-4" /> Email me <ArrowUpRight className="size-4" /></a></Button>
+            <Button size="lg" className="lg:h-14 lg:px-9 lg:text-base" asChild><a href={`mailto:${personal.social.email}`}><Mail className="size-4" /> Email me <ArrowUpRight className="size-4" /></a></Button>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <a href={personal.social.linkedin} target="_blank" rel="noreferrer" className={tile}><Linkedin aria-hidden className="size-5 text-primary" /> LinkedIn</a>
