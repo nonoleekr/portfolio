@@ -127,7 +127,7 @@ export function PixelWhale() {
         textChecked = now;
         findText();
       }
-      const crossing = whale.advance(Math.min(now - last, 100) / 1000);
+      const crossing = whale.advance((now - last) / 1000);
       last = now;
       if (crossing) paint();
       else wait(GAP);

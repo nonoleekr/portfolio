@@ -90,7 +90,7 @@ export class Whale {
   private camera = 0;
   private pass: (typeof PASSES)[number] = PASSES[0];
   private passes = 0;
-  private at = 0;
+  private progress = 0; // through the crossing, so it carries over when the window changes size
   private stroke = 0;
 
   /** `cols` and `rows` are the grid, `length` the whale's length; all distances are in cells. */
@@ -100,8 +100,14 @@ export class Whale {
     this.length = length;
     this.cells = new Uint8Array(cols * rows);
     this.depth = new Float32Array(cols * rows);
-    this.reach = cols * 0.5 + length * 0.2; // far enough for the fins and the view's perspective
     this.camera = length * 2.2;
+    this.fitPass();
+  }
+
+  /** How far from the middle a crossing starts and ends: just off screen, which is further out the deeper the whale swims. */
+  private fitPass() {
+    const deepest = Math.min(...this.pass.depth) * this.length;
+    this.reach = this.cols * 0.5 * (1 - deepest / this.camera) + this.length * 0.2;
   }
 
   /** Where the nose is after swimming `a` cells across; 0 is the middle of the window. */
@@ -128,14 +134,15 @@ export class Whale {
   /** Waits just off screen, ready for the next crossing. */
   nextPass() {
     this.pass = PASSES[this.passes++ % PASSES.length]!;
-    this.at = -this.reach;
+    this.progress = 0;
+    this.fitPass();
   }
 
   /** Swims on by `seconds`, and returns whether the crossing is still under way. */
   advance(seconds: number) {
-    this.at += ((this.reach * 2 + this.length) / CROSSING) * seconds;
+    this.progress += seconds / CROSSING;
     this.stroke += seconds * 3.6;
-    return this.at < this.reach + this.length;
+    return this.progress < 1;
   }
 
   draw() {
@@ -145,7 +152,8 @@ export class Whale {
 
     // Lay the spine along the path behind the nose, then add the up-and-down tail stroke.
     const spine: Vec[] = [];
-    let a = this.at;
+    const at = this.progress * (this.reach * 2 + this.length) - this.reach;
+    let a = at;
     for (let i = 0; i <= SPINE; i++) {
       const s = i / SPINE;
       const p = this.path(a);
@@ -153,7 +161,7 @@ export class Whale {
       spine.push(p);
       a -= L / SPINE / this.speed(a);
     }
-    const roll = this.pass.roll * Math.cos((this.at / (this.reach + this.length)) * 2);
+    const roll = this.pass.roll * Math.cos((at / (this.reach + this.length)) * 2);
     const cosRoll = Math.cos(roll);
     const sinRoll = Math.sin(roll);
     const frame = (i: number) => {
