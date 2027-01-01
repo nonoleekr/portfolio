@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clapperboard, Globe, Mail, Palette, Smartphone, Sparkles, Workflow, type LucideIcon } from "lucide-react";
+import { SwipeItem, SwipeRow } from "@/components/layout/swipe-row";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { services, servicesEmail, type Service } from "@/data/services";
@@ -30,7 +31,7 @@ function Proof({ title, proof }: Pick<Service, "title" | "proof">) {
 
 export function Services() {
   return (
-    <section id="services" className="screen-section border-t">
+    <section id="services" className="screen-section border-t max-md:min-h-0 max-md:py-12">
       <div className="container max-w-6xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4 lg:mb-7">
           <div>
@@ -39,24 +40,26 @@ export function Services() {
           </div>
           <Button size="lg" asChild><a href={servicesEmail}><Mail className="size-4" /> Tell me what you need</a></Button>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
+        <SwipeRow className="md:grid md:grid-cols-2 md:gap-3 lg:grid-cols-6 lg:gap-4">
           {/* Three cards to a row. With five, the last two share the second row evenly, so no gap is left. */}
           {services.map(({ icon, title, description, proof }) => {
             const Icon = icons[icon];
             return (
-              <Card key={title} className={cn("h-full rounded-2xl lg:col-span-2", services.length === 5 && "last:sm:col-span-2 lg:[&:nth-child(n+4)]:col-span-3")}>
-                <CardContent className="flex h-full gap-4 p-4 sm:flex-col sm:gap-3 sm:p-5">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary sm:size-11"><Icon aria-hidden className="size-5 sm:size-6" /></span>
-                  <div className="flex min-w-0 flex-1 flex-col items-start">
-                    <h3 className="text-lg font-semibold leading-snug tracking-tight lg:text-xl">{title}</h3>
-                    <p className="mb-2 mt-1 text-sm text-muted-foreground">{description}</p>
-                    <div className="mt-auto"><Proof title={title} proof={proof} /></div>
-                  </div>
-                </CardContent>
-              </Card>
+              <SwipeItem key={title} className={cn("max-md:w-60 lg:col-span-2", services.length === 5 && "md:last:col-span-2 lg:[&:nth-child(n+4)]:col-span-3")}>
+                <Card className="h-full rounded-2xl">
+                  <CardContent className="flex h-full flex-col gap-3 p-5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon aria-hidden className="size-6" /></span>
+                    <div className="flex min-w-0 flex-1 flex-col items-start">
+                      <h3 className="text-lg font-semibold leading-snug tracking-tight lg:text-xl">{title}</h3>
+                      <p className="mb-2 mt-1 text-sm text-muted-foreground">{description}</p>
+                      <div className="mt-auto"><Proof title={title} proof={proof} /></div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </SwipeItem>
             );
           })}
-        </div>
+        </SwipeRow>
       </div>
     </section>
   );
