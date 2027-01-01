@@ -12,7 +12,6 @@ import {
   Mail,
   Moon,
   Sun,
-  User,
   Wrench,
   Briefcase,
   Newspaper,
@@ -72,7 +71,6 @@ export function CommandPalette() {
             <Command.Group heading="Navigate">
               {[
                 { label: "Home", href: "/#top", icon: Home },
-                { label: "About", href: "/#about", icon: User },
                 { label: "Skills", href: "/#skills", icon: Wrench },
                 { label: "Projects", href: "/#projects", icon: Briefcase },
                 { label: "Blog", href: "/blog", icon: Newspaper },

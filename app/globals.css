@@ -132,6 +132,11 @@
   .screen-section-last {
     --below: 159px;
   }
+  @media (min-width: 387px) {
+    .screen-section-last {
+      --below: 135px; /* the footer links fit on one line */
+    }
+  }
   @media (min-width: 640px) {
     .screen-section-last {
       --below: 143px;
