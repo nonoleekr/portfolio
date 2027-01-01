@@ -17,8 +17,7 @@ const PHONE = "(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (
  */
 export function SectionScroll() {
   useEffect(() => {
-    if (window.matchMedia(PHONE).matches) return;
-
+    const phone = window.matchMedia(PHONE);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let moving = false;
     let movingTimer: number | undefined;
@@ -146,18 +145,32 @@ export function SectionScroll() {
       if (top !== null) jump(top);
     }
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("scrollend", stop);
-    return () => {
+    function unlisten() {
       stop();
+      touch = null;
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scrollend", stop);
+    }
+
+    // Runs again when a foldable opens or a tablet enters split screen, to stay in step with the CSS.
+    function update() {
+      unlisten();
+      if (phone.matches) return;
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("scrollend", stop);
+    }
+
+    update();
+    phone.addEventListener("change", update);
+    return () => {
+      phone.removeEventListener("change", update);
+      unlisten();
     };
   }, []);
 
