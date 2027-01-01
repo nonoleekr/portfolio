@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const PIXEL_SIZE = 8;
-const SUBPIXELS = 12;
-const DOT_RADIUS = SUBPIXELS * 0.375;
+import { DOT_RADIUS, PIXEL_SIZE, SUBPIXELS, fitPixelGrid } from "@/lib/pixel-grid";
+
 const SPOTLIGHT_RADIUS = 100;
 const LEVELS = 14;
 
@@ -54,13 +53,7 @@ export function PixelRipple() {
 
     function resize() {
       clear();
-      const { width, height } = canvas!.getBoundingClientRect();
-      columns = Math.max(1, Math.ceil(width / PIXEL_SIZE));
-      rows = Math.max(1, Math.ceil(height / PIXEL_SIZE));
-      cellWidth = Math.max(width, 1) / columns;
-      cellHeight = Math.max(height, 1) / rows;
-      canvas!.width = columns * SUBPIXELS;
-      canvas!.height = rows * SUBPIXELS;
+      ({ columns, rows, cellWidth, cellHeight } = fitPixelGrid(canvas!));
     }
 
     function render(now: number) {
