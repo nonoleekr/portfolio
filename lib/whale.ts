@@ -28,6 +28,18 @@ const PROFILE = [
   [1, 0.014, 0.01, 0.01],
 ] as const;
 
+/** Seconds from off screen on one side to off screen on the other. Under five, so the movement never lingers (WCAG 2.2.2). */
+const CROSSING = 4.8;
+
+// Crossings take turns. Height is a fraction of the window above its middle and depth a fraction of the whale's length
+// towards the viewer, each from start to end; roll leans the whale to show more of its back or belly.
+const PASSES = [
+  { direction: 1, height: [-0.16, 0.18], depth: [-0.35, 0.12], roll: 0.3 },
+  { direction: -1, height: [0.2, -0.1], depth: [0.1, -0.35], roll: -0.3 },
+  { direction: 1, height: [0.22, -0.16], depth: [-0.5, 0.1], roll: -0.15 },
+  { direction: -1, height: [-0.2, 0.16], depth: [-0.4, 0.12], roll: 0.35 },
+] as const;
+
 const SPINE = 56;
 const RING = 36;
 const TAU = Math.PI * 2;
@@ -74,11 +86,11 @@ export class Whale {
   private cols = 0;
   private rows = 0;
   private length = 0;
-  private radiusX = 0;
-  private radiusZ = 0;
-  private radiusY = 0;
+  private reach = 0;
   private camera = 0;
-  private angle = -0.55;
+  private pass: (typeof PASSES)[number] = PASSES[0];
+  private passes = 0;
+  private at = 0;
   private stroke = 0;
 
   /** `cols` and `rows` are the grid, `length` the whale's length; all distances are in cells. */
@@ -88,21 +100,22 @@ export class Whale {
     this.length = length;
     this.cells = new Uint8Array(cols * rows);
     this.depth = new Float32Array(cols * rows);
-    this.radiusX = Math.max(cols * 0.42, length * 0.34);
-    this.radiusZ = length * 0.42;
-    // Tall windows, such as phones, have their free space above and below the text.
-    this.radiusY = rows * (rows > cols ? 0.33 : 0.2);
+    this.reach = cols * 0.5 + length * 0.2; // far enough for the fins and the view's perspective
     this.camera = length * 2.2;
   }
 
-  /** The swimming loop: near the viewer on one side, far away on the other, drifting up and down. */
+  /** Where the nose is after swimming `a` cells across; 0 is the middle of the window. */
   private path(a: number): Vec {
-    const drift = 0.7 * Math.sin(a * 0.5 + 0.9) + 0.3 * Math.sin(a * 1.3);
+    const { direction, height, depth } = this.pass;
+    // Tall windows, such as phones, have free space above and below the text, so it takes those in turn.
+    const tall = this.rows > this.cols;
+    const lane = tall ? (direction > 0 ? 0.32 : -0.39) : 0;
+    const slope = tall ? 0.2 : 1;
+    const turn = 0.5 + 0.5 * Math.sin((a / this.reach) * Math.PI * 0.5);
     return [
-      this.radiusX * Math.sin(a),
-      // In a tall window it crosses the middle faster, so it spends longer in the free space.
-      this.radiusY * (this.rows > this.cols ? Math.sin(drift * Math.PI * 0.5) : drift),
-      this.radiusZ * Math.cos(a) - this.length * 0.25,
+      direction * a,
+      this.rows * (lane + slope * (height[0] + (height[1] - height[0]) * turn)),
+      this.length * (depth[0] + (depth[1] - depth[0]) * turn),
     ];
   }
 
@@ -112,10 +125,17 @@ export class Whale {
     return Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) / 0.02;
   }
 
-  /** Swim on by `seconds`. */
+  /** Waits just off screen, ready for the next crossing. */
+  nextPass() {
+    this.pass = PASSES[this.passes++ % PASSES.length]!;
+    this.at = -this.reach;
+  }
+
+  /** Swims on by `seconds`, and returns whether the crossing is still under way. */
   advance(seconds: number) {
-    this.angle += (this.length * 0.11 * seconds) / this.speed(this.angle);
-    this.stroke += seconds * 1.5;
+    this.at += ((this.reach * 2 + this.length) / CROSSING) * seconds;
+    this.stroke += seconds * 3.6;
+    return this.at < this.reach + this.length;
   }
 
   draw() {
@@ -125,7 +145,7 @@ export class Whale {
 
     // Lay the spine along the path behind the nose, then add the up-and-down tail stroke.
     const spine: Vec[] = [];
-    let a = this.angle;
+    let a = this.at;
     for (let i = 0; i <= SPINE; i++) {
       const s = i / SPINE;
       const p = this.path(a);
@@ -133,8 +153,7 @@ export class Whale {
       spine.push(p);
       a -= L / SPINE / this.speed(a);
     }
-    // It rolls slowly from side to side, which shows its back and tail, then its belly.
-    const roll = 0.38 * Math.sin(this.angle * 0.7 + 0.6);
+    const roll = this.pass.roll * Math.cos((this.at / (this.reach + this.length)) * 2);
     const cosRoll = Math.cos(roll);
     const sinRoll = Math.sin(roll);
     const frame = (i: number) => {

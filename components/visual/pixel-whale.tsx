@@ -6,6 +6,8 @@ import { DOT_RADIUS, SUBPIXELS, fitPixelGrid } from "@/lib/pixel-grid";
 import { SHADES, Whale } from "@/lib/whale";
 
 const FRAME = 1000 / 30;
+const FIRST_PASS = 1200; // ms after the page opens
+const GAP = 20_000; // ms of clear screen between passes, for reading
 const TEXT_CHECK = 300; // ms between looks at where the text is, when the page is not scrolling
 const TEXT_FADE = 5; // pixels over which the whale fades out around text
 const BEHIND_TEXT = 0.1; // how much of the whale stays visible behind text
@@ -47,7 +49,10 @@ function makePixels(theme: Color[][]) {
   return sheet;
 }
 
-/** A whale made of the mouse effect's round pixels. It swims behind the page, and fades where it passes behind text. */
+/**
+ * A whale made of the mouse effect's round pixels. It swims across behind the page, leaves, and stays
+ * away long enough to read before coming back. It fades where it passes behind text, and never appears with reduced motion.
+ */
 export function PixelWhale() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -67,6 +72,7 @@ export function PixelWhale() {
     let last = 0;
     let due = 0;
     let frame = 0;
+    let timer: number | undefined;
 
     function findText() {
       const { columns, rows, cellWidth, cellHeight } = grid;
@@ -121,25 +127,31 @@ export function PixelWhale() {
         textChecked = now;
         findText();
       }
-      whale.advance(Math.min(now - last, 100) / 1000);
+      const crossing = whale.advance(Math.min(now - last, 100) / 1000);
       last = now;
-      paint();
+      if (crossing) paint();
+      else wait(GAP);
     }
 
-    /** Swims while the page is visible. With reduced motion the whale holds still, and is redrawn only when the page moves. */
-    function start() {
+    function stop() {
       window.cancelAnimationFrame(frame);
-      if (document.hidden) return;
-      if (motion.matches) {
-        frame = window.requestAnimationFrame(() => {
-          findText();
-          paint();
-        });
-      } else {
-        last = performance.now();
-        frame = window.requestAnimationFrame(tick);
-      }
+      window.clearTimeout(timer);
+      context!.clearRect(0, 0, canvas!.width, canvas!.height);
     }
+
+    /** Clears the screen and does nothing at all until the next pass. */
+    function wait(delay: number) {
+      stop();
+      if (document.hidden || motion.matches) return;
+      timer = window.setTimeout(() => {
+        whale.nextPass();
+        last = performance.now();
+        textChecked = -Infinity;
+        frame = window.requestAnimationFrame(tick);
+      }, delay);
+    }
+
+    const restart = () => wait(GAP);
 
     function resize() {
       grid = fitPixelGrid(canvas!);
@@ -147,34 +159,32 @@ export function PixelWhale() {
       textChecked = -Infinity;
       // Huge: most of the window's width, and all of a phone's.
       whale.resize(grid.columns, grid.rows, Math.min(Math.max(grid.columns * 0.8, 50), grid.rows * 1.75));
-      start();
+      // A pass under way just carries on: a phone's address bar resizes the page on every scroll.
     }
 
     function onScroll() {
       textChecked = -Infinity;
-      if (motion.matches) start();
     }
 
     const theme = new MutationObserver(() => {
       pixels = makePixels(root.classList.contains("dark") ? DARK_THEME : LIGHT_THEME);
-      if (motion.matches) start();
     });
 
     resize();
-    whale.advance(8); // begins side on, with its head clear of the intro
+    wait(FIRST_PASS);
     theme.observe(root, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("visibilitychange", start);
-    motion.addEventListener("change", start);
+    document.addEventListener("visibilitychange", restart);
+    motion.addEventListener("change", restart);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      stop();
       theme.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("visibilitychange", start);
-      motion.removeEventListener("change", start);
+      document.removeEventListener("visibilitychange", restart);
+      motion.removeEventListener("change", restart);
     };
   }, []);
 
