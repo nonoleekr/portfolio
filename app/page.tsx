@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/hero";
 import { SectionScroll } from "@/components/layout/section-scroll";
 import { PixelRipple } from "@/components/visual/pixel-ripple";
 import { PixelWhale } from "@/components/visual/pixel-whale";
+import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
 import { Projects } from "@/components/sections/projects";
 import { Experience } from "@/components/sections/experience";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <PixelWhale />
       <PixelRipple />
       <Hero />
+      <Services />
       <Projects />
       <Skills />
       <Experience />

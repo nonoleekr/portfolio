@@ -31,7 +31,7 @@ npm run lint
 app/                 Routes (App Router): home, /projects, /blog, /blog/[slug], /resume
 components/
   layout/             Navbar, footer, theme toggle, command palette, scroll UI
-  sections/           Homepage sections (hero, about, skills, projects, ...)
+  sections/           Homepage sections (hero, services, skills, projects, ...)
   cards/              Reusable cards (project, certification, repo, timeline)
   ui/                 Design-system primitives (button, card, dialog, ...)
   blog/               MDX rendering, TOC, post cards, blog search
@@ -55,7 +55,7 @@ Everything content-related lives in `data/*.ts` and `content/blog/*.mdx` — no 
 - **Blog posts** — add an `.mdx` file to `content/blog/` with frontmatter (`title`, `date`, `excerpt`, `category`, `tags`)
 - **Resume PDF** — update `public/resume.pdf` when the public CV changes
 
-The homepage prioritizes selected projects, technical skills, relevant experience and direct contact. The full resume page retains education, employment history, certifications and awards.
+The homepage prioritizes what Ronald can do for a visitor (`data/services.ts`), selected projects, technical skills, relevant experience and direct contact. The full resume page retains education, employment history, certifications and awards.
 
 ## Deployment (GitHub Pages)
 
