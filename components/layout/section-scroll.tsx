@@ -127,6 +127,7 @@ export function SectionScroll() {
       }
       if (event.cancelable) event.preventDefault();
       if (touch.mode === "done" || Math.abs(dy) < MIN_SWIPE) return;
+      if (Math.abs(touch.x - point.clientX) > Math.abs(dy)) return; // a sideways swipe, as on a card row, that began with a little drift
       touch.mode = "done";
       const top = destination(dy > 0 ? 1 : -1);
       if (top !== null) jump(top);
