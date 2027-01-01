@@ -7,7 +7,7 @@ import { SHADES, Whale } from "@/lib/whale";
 
 const FRAME = 1000 / 30;
 const FIRST_PASS = 1200; // ms after the page opens
-const GAP = 20_000; // ms of clear screen between passes, for reading
+const GAP = 18_500; // ms between passes; with the time it swims just off screen, the page is clear for about 20 seconds
 const TEXT_CHECK = 300; // ms between looks at where the text is, when the page is not scrolling
 const TEXT_FADE = 5; // pixels over which the whale fades out around text
 const BEHIND_TEXT = 0.1; // how much of the whale stays visible behind text

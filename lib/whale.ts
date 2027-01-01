@@ -28,8 +28,8 @@ const PROFILE = [
   [1, 0.014, 0.01, 0.01],
 ] as const;
 
-/** Seconds from off screen on one side to off screen on the other. Under five, so the movement never lingers (WCAG 2.2.2). */
-const CROSSING = 4.8;
+/** Seconds from off screen on one side to off screen on the other: an unhurried swim. */
+const CROSSING = 10;
 
 // Crossings take turns. Height is a fraction of the window above its middle and depth a fraction of the whale's length
 // towards the viewer, each from start to end; roll leans the whale to show more of its back or belly.
@@ -107,7 +107,7 @@ export class Whale {
   /** How far from the middle a crossing starts and ends: just off screen, which is further out the deeper the whale swims. */
   private fitPass() {
     const deepest = Math.min(...this.pass.depth) * this.length;
-    this.reach = this.cols * 0.5 * (1 - deepest / this.camera) + this.length * 0.2;
+    this.reach = this.cols * 0.5 * (1 - deepest / this.camera) + this.length * 0.24;
   }
 
   /** Where the nose is after swimming `a` cells across; 0 is the middle of the window. */
@@ -141,7 +141,7 @@ export class Whale {
   /** Swims on by `seconds`, and returns whether the crossing is still under way. */
   advance(seconds: number) {
     this.progress += seconds / CROSSING;
-    this.stroke += seconds * 3.6;
+    this.stroke += seconds * 2.1;
     return this.progress < 1;
   }
 
