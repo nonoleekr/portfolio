@@ -13,7 +13,7 @@ function PillContent({ skill }: { skill: SkillItem }) {
 export function HeroSkills() {
   return (
     // 407px is the width of the original TypeScript-to-Dart row of pills.
-    <div data-whale-avoid className="mt-4 max-w-[407px]">
+    <div data-whale-avoid className="mx-auto mt-4 max-w-[407px] md:mx-0">
       <div aria-hidden="true" className={cn(styles.marquee, "motion-reduce:hidden")}>
         <div className={cn(styles.viewport, styles.hardEdge)}>
           <div className={styles.track}>
