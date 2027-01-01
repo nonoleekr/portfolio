@@ -8,13 +8,17 @@ const COOLDOWN = 700; // ms after a jump in which slow wheel notches still count
 const HOLD = 1100; // ms before a wheel that never stops spinning moves on again
 const MIN_WHEEL = 8; // px; ignores a finger resting on a trackpad
 const MIN_SWIPE = 30; // px
+const PHONE = "(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 500px)"; // upright or sideways; also in globals.css
 
 /**
  * Full-page scrolling: one wheel gesture, swipe or key press moves one section. The CSS scroll snapping in globals.css does
  * the locking, and handles the scrollbar and resizing. A section taller than the window scrolls normally until near its edge.
+ * Phones scroll freely, so none of this runs there.
  */
 export function SectionScroll() {
   useEffect(() => {
+    if (window.matchMedia(PHONE).matches) return;
+
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let moving = false;
     let movingTimer: number | undefined;
