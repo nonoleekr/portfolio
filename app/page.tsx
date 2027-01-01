@@ -1,7 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { SectionScroll } from "@/components/layout/section-scroll";
 import { PixelRipple } from "@/components/visual/pixel-ripple";
-import { About } from "@/components/sections/about";
 import { Skills } from "@/components/sections/skills";
 import { Projects } from "@/components/sections/projects";
 import { Experience } from "@/components/sections/experience";
@@ -14,7 +13,6 @@ export default function HomePage() {
       <PixelRipple />
       <Hero />
       <Projects />
-      <About />
       <Skills />
       <Experience />
       <Contact />
